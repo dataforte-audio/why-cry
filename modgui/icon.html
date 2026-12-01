@@ -1,0 +1,30 @@
+<div class="mod-pedal wc-pedal">
+    <div mod-role="drag-handle" class="mod-drag-handle"></div>
+    <div class="wc-wah" mod-role="input-control-port" mod-port-symbol="wah" mod-widget="film"></div>
+    <div class="wc-model" mod-role="input-control-port" mod-port-symbol="model" mod-widget="film"></div>
+    <div class="wc-range" mod-role="input-control-port" mod-port-symbol="range" mod-widget="film"></div>
+    <div class="wc-q" mod-role="input-control-port" mod-port-symbol="q" mod-widget="film"></div>
+    <div class="wc-level" mod-role="input-control-port" mod-port-symbol="level" mod-widget="film"></div>
+    <div class="wc-mix" mod-role="input-control-port" mod-port-symbol="mix" mod-widget="film"></div>
+    <div class="wc-cc" mod-role="input-control-port" mod-port-symbol="midi_cc" mod-widget="film"></div>
+    <div class="wc-sw" mod-role="input-control-port" mod-port-symbol="midi_sw" mod-widget="film"></div>
+    <div class="wc-mode" mod-role="input-control-port" mod-port-symbol="midi_mode" mod-widget="film"></div>
+    <div class="wc-rel" mod-role="input-control-port" mod-port-symbol="release" mod-widget="film"></div>
+    <div class="wc-heel" mod-role="input-control-port" mod-port-symbol="heel" mod-widget="film"></div>
+    <div class="wc-led mod-light" mod-role="bypass-light"></div>
+    <div class="wc-bypass" mod-role="input-control-port" mod-port-symbol="lv2_enabled" mod-widget="film"></div>
+    <div class="mod-pedal-input">
+        {{#effect.ports.audio.input}}
+        <div class="mod-input mod-input-disconnected" title="{{name}}" mod-role="input-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-input-image"></div>
+        </div>
+        {{/effect.ports.audio.input}}
+    </div>
+    <div class="mod-pedal-output">
+        {{#effect.ports.audio.output}}
+        <div class="mod-output mod-output-disconnected" title="{{name}}" mod-role="output-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-output-image"></div>
+        </div>
+        {{/effect.ports.audio.output}}
+    </div>
+</div>

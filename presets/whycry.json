@@ -1,0 +1,78 @@
+{
+  "$comment": "Source of truth for the Why Cry? presets. Edit this file and run 'make presets' to regenerate plugins/WhyCry/Presets.hpp (DPF programs, exported to LV2 presets.ttl/manifest.ttl and to VST3/CLAP). The parameter order below must match the Parameters enum in DistrhoPluginInfo.h (wah, model, q, range, level, mix, midi_cc, midi_sw, midi_mode, release, heel); program 0 must equal 'defaults'.",
+  "parameters": ["wah", "model", "q", "range", "level", "mix", "midi_cc", "midi_sw", "midi_mode", "release", "heel"],
+  "integers": ["model", "range", "midi_cc", "midi_sw", "midi_mode"],
+  "ranges": {
+    "wah":       [0.0, 10.0],
+    "model":     [0.0, 5.0],
+    "q":         [0.0, 10.0],
+    "range":     [0.0, 5.0],
+    "level":     [0.0, 10.0],
+    "mix":       [0.0, 10.0],
+    "midi_cc":   [0.0, 127.0],
+    "midi_sw":   [0.0, 127.0],
+    "midi_mode": [0.0, 3.0],
+    "release":   [0.0, 2000.0],
+    "heel":      [0.0, 10.0]
+  },
+  "defaults": {
+    "wah": 5.0,
+    "model": 0.0,
+    "q": 10.0,
+    "range": 2.0,
+    "level": 5.0,
+    "mix": 10.0,
+    "midi_cc": 11.0,
+    "midi_sw": 64.0,
+    "midi_mode": 0.0,
+    "release": 400.0,
+    "heel": 0.5
+  },
+  "presets": [
+    {
+      "name": "Classic sweep - auto-engage on CC 11",
+      "values": { "wah": 5.0, "model": 0.0, "q": 10.0, "range": 2.0, "level": 5.0, "mix": 10.0, "midi_cc": 11.0, "midi_sw": 64.0, "midi_mode": 0.0, "release": 400.0, "heel": 0.5 },
+      "source": "plugin default: the Vox V847/Thomas Organ circuit at mid treadle, heel-down auto bypass after 400 ms"
+    },
+    {
+      "name": "1967 original - 660 mH, sharp peak",
+      "values": { "wah": 5.0, "model": 1.0, "q": 10.0, "range": 2.0, "level": 5.0, "mix": 10.0, "midi_cc": 11.0, "midi_sw": 64.0, "midi_mode": 0.0, "release": 400.0, "heel": 0.5 },
+      "source": "house setting of the Clyde McCoy component set (660 mH, 100 k damping)"
+    },
+    {
+      "name": "Buffered funk - mid sweep",
+      "values": { "wah": 4.5, "model": 2.0, "q": 10.0, "range": 2.0, "level": 5.0, "mix": 10.0, "midi_cc": 11.0, "midi_sw": 64.0, "midi_mode": 0.0, "release": 400.0, "heel": 0.5 },
+      "source": "house setting of the buffered Dunlop GCB-95 circuit"
+    },
+    {
+      "name": "Brit vowel - deep and throaty",
+      "values": { "wah": 5.0, "model": 3.0, "q": 10.0, "range": 2.0, "level": 5.0, "mix": 10.0, "midi_cc": 11.0, "midi_sw": 64.0, "midi_mode": 0.0, "release": 400.0, "heel": 0.5 },
+      "source": "house setting of the Colorsound component set (lower, peakier sweep)"
+    },
+    {
+      "name": "Modern bright - Q backed off",
+      "values": { "wah": 5.0, "model": 4.0, "q": 7.0, "range": 1.0, "level": 5.0, "mix": 10.0, "midi_cc": 11.0, "midi_sw": 64.0, "midi_mode": 0.0, "release": 400.0, "heel": 0.5 },
+      "source": "house setting: GCB-95 with the 535Q's Q control backed off and the bright range selected"
+    },
+    {
+      "name": "Bass blend - low sweep, clean mix",
+      "values": { "wah": 4.0, "model": 5.0, "q": 8.0, "range": 2.0, "level": 6.0, "mix": 7.0, "midi_cc": 11.0, "midi_sw": 64.0, "midi_mode": 0.0, "release": 400.0, "heel": 0.5 },
+      "source": "house setting of the bass-tuned component set with a clean blend"
+    },
+    {
+      "name": "Cocked wah - parked toe, always on",
+      "values": { "wah": 8.5, "model": 0.0, "q": 10.0, "range": 2.0, "level": 5.0, "mix": 10.0, "midi_cc": 11.0, "midi_sw": 64.0, "midi_mode": 3.0, "release": 400.0, "heel": 0.5 },
+      "source": "house setting: ALWAYS mode with the treadle parked, for a fixed vocal filter"
+    },
+    {
+      "name": "Bright range - high sweep",
+      "values": { "wah": 5.0, "model": 0.0, "q": 10.0, "range": 0.0, "level": 5.0, "mix": 10.0, "midi_cc": 11.0, "midi_sw": 64.0, "midi_mode": 0.0, "release": 400.0, "heel": 0.5 },
+      "source": "house setting: the range switch at its highest position"
+    },
+    {
+      "name": "Deep range - low sweep",
+      "values": { "wah": 5.0, "model": 1.0, "q": 10.0, "range": 5.0, "level": 5.0, "mix": 10.0, "midi_cc": 11.0, "midi_sw": 64.0, "midi_mode": 0.0, "release": 400.0, "heel": 0.5 },
+      "source": "house setting: the range switch at its lowest position"
+    }
+  ]
+}
