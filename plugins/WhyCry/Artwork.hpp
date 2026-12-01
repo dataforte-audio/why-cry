@@ -46,13 +46,11 @@ constexpr RGB kRubber      { 0.045, 0.055, 0.058 };
 
 // ---- treadle geometry (shared with modgui/whycry.js) -----------------
 constexpr double TREAD_CX = 160.0;
-constexpr double PAD_TOP = 80.0, PAD_BOT = 372.0;
+constexpr double PAD_TOP = 80.0, PAD_BOT = 482.0;
 constexpr double RIM_W = 8.0, RIM_Y = 6.0;
 constexpr double PAD_CORNER = 10.0, RIM_CORNER = 12.0;
-constexpr double OPEN_TOP = 62.0, OPEN_BOT = 390.0;
+constexpr double OPEN_TOP = 62.0, OPEN_BOT = 500.0;
 constexpr double OPEN_HW_TOP = 106.0, OPEN_HW_BOT = 120.0;
-constexpr double PLATE_TOP = 30.0, PLATE_BOT = 420.0;
-constexpr double PLATE_HW_TOP = 132.0, PLATE_HW_BOT = 144.0;
 
 // u = 0 heel (bottom wide), u = 1 toe (top wide)
 struct TreadleGeom { double top, bot; };
@@ -88,18 +86,12 @@ constexpr double SMALL_R = 13.0, SMALL_BOX = 37.5;
 constexpr double BYPASS_W = 52.5, BYPASS_H = 15.0;
 
 constexpr Control kControls[] = {
-    { P_WAH,    kTreadle,  160.0,     226.0,     0,        240.0, 328.0,  0,  10, 0 },
-    { P_MODEL,  kSelector, 75.0,      550.0,     SEL_R,    0,     0,      0,   5, 6 },
-    { P_RANGE,  kSelector, 245.0,     550.0,     SEL_R,    0,     0,      0,   5, 6 },
-    { P_Q,      kKnob,     75.0,      641.25,    BIG_R,    0,     0,      0,  10, 0 },
-    { P_LEVEL,  kKnob,     160.0,     641.25,    BIG_R,    0,     0,      0,  10, 0 },
-    { P_MIX,    kKnob,     245.0,     641.25,    BIG_R,    0,     0,      0,  10, 0 },
-    { P_CC,     kKnob,     45.0,      761.25,    SMALL_R,  0,     0,      0, 127, 0 },
-    { P_SW,     kKnob,     102.5,     761.25,    SMALL_R,  0,     0,      0, 127, 0 },
-    { P_MODE,   kSelector, 160.0,     761.25,    SMALL_R,  0,     0,      0,   3, 4 },
-    { P_RELEASE,kKnob,     217.5,     761.25,    SMALL_R,  0,     0,      0,2000, 0 },
-    { P_HEEL,   kKnob,     275.0,     761.25,    SMALL_R,  0,     0,      0,  10, 0 },
-    { P_BYPASS, kToggle,   160.0,     801.25,    0,        BYPASS_W, BYPASS_H, 0, 1, 0 },
+    { P_WAH,    kTreadle,  160.0,     281.0,     0,        240.0, 440.0,  0,  10, 0 },
+    { P_MODEL,  kSelector, 75.0,      620.0,     SEL_R,    0,     0,      0,   5, 6 },
+    { P_RANGE,  kSelector, 245.0,     620.0,     SEL_R,    0,     0,      0,   5, 6 },
+    { P_Q,      kKnob,     75.0,      720.0,     BIG_R,    0,     0,      0,  10, 0 },
+    { P_LEVEL,  kKnob,     160.0,     720.0,     BIG_R,    0,     0,      0,  10, 0 },
+    { P_MIX,    kKnob,     245.0,     720.0,     BIG_R,    0,     0,      0,  10, 0 },
 };
 constexpr int kNumControls = sizeof(kControls) / sizeof(kControls[0]);
 
@@ -212,14 +204,6 @@ inline cairo_pattern_t* panel_gradient()
     cairo_pattern_t* g = cairo_pattern_create_linear(0, 12, 0, H - 12);
     cairo_pattern_add_color_stop_rgb(g, 0, kPanelTop.r, kPanelTop.g, kPanelTop.b);
     cairo_pattern_add_color_stop_rgb(g, 1, kPanelBottom.r, kPanelBottom.g, kPanelBottom.b);
-    return g;
-}
-
-inline cairo_pattern_t* plate_gradient()
-{
-    cairo_pattern_t* g = cairo_pattern_create_linear(0, PLATE_TOP, 0, PLATE_BOT);
-    cairo_pattern_add_color_stop_rgb(g, 0, kPlateTop.r, kPlateTop.g, kPlateTop.b);
-    cairo_pattern_add_color_stop_rgb(g, 1, kPlateBottom.r, kPlateBottom.g, kPlateBottom.b);
     return g;
 }
 
@@ -495,29 +479,7 @@ inline void draw(cairo_t* cr, const State& s, unsigned layers = kLayerAll)
         cairo_set_line_width(cr, 0.9);
         cairo_stroke(cr);
 
-        // raised treadle plate
-        const Pt plate[4] = {
-            { TREAD_CX - PLATE_HW_TOP, PLATE_TOP },
-            { TREAD_CX + PLATE_HW_TOP, PLATE_TOP },
-            { TREAD_CX + PLATE_HW_BOT, PLATE_BOT },
-            { TREAD_CX - PLATE_HW_BOT, PLATE_BOT },
-        };
-        cairo_new_path(cr);
-        rounded_poly(cr, plate, 4, 24);
-        cairo_pattern_t* plg = plate_gradient();
-        cairo_set_source(cr, plg);
-        cairo_fill_preserve(cr);
-        cairo_pattern_destroy(plg);
-        cairo_set_source_rgba(cr, 0, 0, 0, 0.55);
-        cairo_set_line_width(cr, 1.2);
-        cairo_stroke(cr);
-        cairo_new_path(cr);
-        rounded_poly(cr, plate, 4, 22);
-        cairo_set_source_rgba(cr, 1, 1, 1, 0.20);
-        cairo_set_line_width(cr, 0.8);
-        cairo_stroke(cr);
-
-        // recessed opening
+        // treadle opening (the pedal is the faceplate; no surround panel)
         const Pt opening[4] = {
             { TREAD_CX - OPEN_HW_TOP, OPEN_TOP },
             { TREAD_CX + OPEN_HW_TOP, OPEN_TOP },
@@ -536,118 +498,57 @@ inline void draw(cairo_t* cr, const State& s, unsigned layers = kLayerAll)
         cairo_set_line_width(cr, 1.1);
         cairo_stroke(cr);
 
-        text(cr, "TOE", 160, 54, 7, kSoft, kCenter, true, "DejaVu Sans", 26.0, 0.0);
-        text(cr, "HEEL", 160, 406, 7, kSoft, kCenter, true, "DejaVu Sans", 30.0, 0.0);
-
-        // plate screws
-        screw(cr, 58, 48, 3.6);
-        screw(cr, 262, 48, 3.6);
-        screw(cr, 58, 402, 3.6);
-        screw(cr, 262, 402, 3.6);
-
         // model name
-        text(cr, "WHY CRY?", 160, 452, 32, kCream, kCenter, true,
+        text(cr, "WHY CRY?", 160, 540, 32, kCream, kCenter, true,
              "DejaVu Sans Condensed", 0.0, 250.0);
-        text(cr, "SWITCHLESS WAH", 160, 470, 9, kOrange, kCenter, true,
+        text(cr, "SWITCHLESS WAH", 160, 558, 9, kOrange, kCenter, true,
              "DejaVu Sans", 0.0, 176.0);
 
-        // LED bezel and legend
+        // LED between MODEL and RANGE
         cairo_new_path(cr);
-        cairo_arc(cr, 160, 491.25, 7.5, 0, 2 * M_PI);
+        cairo_arc(cr, 160, 620, 7.5, 0, 2 * M_PI);
         cairo_set_source_rgba(cr, 0, 0, 0, 0.55);
         cairo_fill(cr);
-        text(cr, "ACTIVE", 160, 508, 7, kSoft, kCenter, true, "DejaVu Sans", 40.0, 0.0);
+        text(cr, "ACTIVE", 160, 638, 7, kSoft, kCenter, true, "DejaVu Sans", 40.0, 0.0);
 
         // front panel controls
-        knob_ticks(cr, 75.0, 550.0, SEL_R, 6);
-        knob_ticks(cr, 245.0, 550.0, SEL_R, 6);
-        text(cr, "RANGE", 245.0, 585.0, 8, kCream, kCenter, true, "DejaVu Sans", 62.0, 0.0);
+        knob_ticks(cr, 75.0, 620.0, SEL_R, 6);
+        knob_ticks(cr, 245.0, 620.0, SEL_R, 6);
+        text(cr, "RANGE", 245.0, 656.0, 8, kCream, kCenter, true, "DejaVu Sans", 62.0, 0.0);
 
-        knob_ticks(cr, 75.0, 641.25, BIG_R, 11);
-        knob_ticks(cr, 160.0, 641.25, BIG_R, 11);
-        knob_ticks(cr, 245.0, 641.25, BIG_R, 11);
-        text(cr, "Q", 75.0, 675.0, 10, kCream, kCenter, true, "DejaVu Sans", 36.0, 0.0);
-        text(cr, "LEVEL", 160.0, 675.0, 10, kCream, kCenter, true, "DejaVu Sans", 58.0, 0.0);
-        text(cr, "MIX", 245.0, 675.0, 10, kCream, kCenter, true, "DejaVu Sans", 44.0, 0.0);
+        knob_ticks(cr, 75.0, 720.0, BIG_R, 11);
+        knob_ticks(cr, 160.0, 720.0, BIG_R, 11);
+        knob_ticks(cr, 245.0, 720.0, BIG_R, 11);
+        text(cr, "Q", 75.0, 753.0, 10, kCream, kCenter, true, "DejaVu Sans", 36.0, 0.0);
+        text(cr, "LEVEL", 160.0, 753.0, 10, kCream, kCenter, true, "DejaVu Sans", 58.0, 0.0);
+        text(cr, "MIX", 245.0, 753.0, 10, kCream, kCenter, true, "DejaVu Sans", 44.0, 0.0);
 
         // maker line
         set(cr, kCream, 0.90);
-        wc_brand::draw(cr, W / 2, 705.0, 19.0);
-
-        // MIDI / switchless setup strip
-        cairo_new_path(cr);
-        rounded_rect(cr, 18, 720, 284, 93, 8, 8, 8, 8);
-        cairo_set_source_rgba(cr, 0.035, 0.070, 0.078, 0.92);
-        cairo_fill_preserve(cr);
-        cairo_set_source_rgba(cr, kOrange.r, kOrange.g, kOrange.b, 0.45);
-        cairo_set_line_width(cr, 1.0);
-        cairo_stroke(cr);
-
-        text(cr, "MIDI / SWITCHLESS", 160, 736, 8, kOrange, kCenter, true,
-             "DejaVu Sans", 132.0, 0.0);
-
-        const int setup[5] = { P_CC, P_SW, P_MODE, P_RELEASE, P_HEEL };
-        for (int i = 0; i < 5; ++i)
-            for (const Control& c : kControls)
-                if (c.param == setup[i] && c.kind == kKnob)
-                    knob_ticks(cr, c.x, c.y, c.r, 11);
-        knob_ticks(cr, 160.0, 761.25, SMALL_R, 4);
-
-        const char* names[5] = { "CC", "SW", "MODE", "REL", "HEEL" };
-        const double xs[5] = { 45.0, 102.5, 160.0, 217.5, 275.0 };
-        for (int i = 0; i < 5; ++i)
-            text(cr, names[i], xs[i], 786.0, 7, kCream, kCenter, true,
-                 "DejaVu Sans", 34.0, 0.0);
-
-        // bypass pill
-        cairo_new_path(cr);
-        rounded_rect(cr, 160 - BYPASS_W / 2, 801.25 - BYPASS_H / 2, BYPASS_W, BYPASS_H, 7, 7, 7, 7);
-        cairo_set_source_rgba(cr, 0.10, 0.16, 0.17, 0.95);
-        cairo_fill_preserve(cr);
-        cairo_set_source_rgba(cr, 1, 1, 1, 0.22);
-        cairo_set_line_width(cr, 0.8);
-        cairo_stroke(cr);
-        text(cr, "BYPASS", 160.0, 803.8, 6.5, kSoft, kCenter, true,
-             "DejaVu Sans", 42.0, 0.0);
-
-        // enclosure screws
-        screw(cr, 16, 16, 4.0);
-        screw(cr, W - 16, 16, 4.0);
-        screw(cr, 16, H - 16, 4.0);
-        screw(cr, W - 16, H - 16, 4.0);
+        wc_brand::draw(cr, W / 2, 790.0, 19.0);
     }
 
     if (layers & kLayerTreadle)
         treadle(cr, norm(s, P_WAH));
 
     if (layers & kLayerKnobs) {
-        knob(cr, 75.0, 641.25, BIG_R, norm(s, P_Q), false);
-        knob(cr, 160.0, 641.25, BIG_R, norm(s, P_LEVEL), false);
-        knob(cr, 245.0, 641.25, BIG_R, norm(s, P_MIX), false);
-        knob(cr, 45.0, 761.25, SMALL_R, norm(s, P_CC), false);
-        knob(cr, 102.5, 761.25, SMALL_R, norm(s, P_SW), false);
-        knob(cr, 217.5, 761.25, SMALL_R, norm(s, P_RELEASE), false);
-        knob(cr, 275.0, 761.25, SMALL_R, norm(s, P_HEEL), false);
+        knob(cr, 75.0, 720.0, BIG_R, norm(s, P_Q), false);
+        knob(cr, 160.0, 720.0, BIG_R, norm(s, P_LEVEL), false);
+        knob(cr, 245.0, 720.0, BIG_R, norm(s, P_MIX), false);
     }
 
     if (layers & kLayerSelectors) {
-        knob(cr, 75.0, 550.0, SEL_R, norm(s, P_MODEL), true);
-        text(cr, "MODEL", 75.0, 585.0, 8, kSoft, kCenter, true, "DejaVu Sans", 62.0, 0.0);
+        knob(cr, 75.0, 620.0, SEL_R, norm(s, P_MODEL), true);
+        text(cr, "MODEL", 75.0, 656.0, 8, kSoft, kCenter, true, "DejaVu Sans", 62.0, 0.0);
         int mi = static_cast<int>(std::lround(s.value[P_MODEL]));
         mi = mi < 0 ? 0 : (mi >= kNumModels ? kNumModels - 1 : mi);
-        text(cr, kModelNames[mi], 75.0, 601.0, 9, kOrange, kCenter, true,
+        text(cr, kModelNames[mi], 75.0, 671.0, 9, kOrange, kCenter, true,
              "DejaVu Sans", 100.0, 0.0);
-        knob(cr, 245.0, 550.0, SEL_R, norm(s, P_RANGE), true);
-        knob(cr, 160.0, 761.25, SMALL_R, norm(s, P_MODE), true);
-    }
-
-    if (layers & kLayerToggle) {
-        const bool bypassed = s.value[P_BYPASS] > 0.5f;
-        bypass_thumb(cr, 160.0 + (bypassed ? -14.25 : 14.25), 801.25);
+        knob(cr, 245.0, 620.0, SEL_R, norm(s, P_RANGE), true);
     }
 
     if (layers & kLayerLed)
-        led(cr, 160.0, 491.25, s.value[P_BYPASS] < 0.5f);
+        led(cr, 160.0, 620.0, s.value[P_BYPASS] < 0.5f);
 }
 
 } // namespace wc_art

@@ -113,11 +113,11 @@ bypassed.
 | RANGE | 6 positions | 3 (1×) | Sweep-cap multiplier: 1 brightest, 6 deepest |
 | LEVEL | 0–10 | 5 | Output trim, 5 = 0 dB, 0/10 = −18/+18 dB |
 | MIX | 0–10 | 10 | Dry/wet; 10 = the stock pedal |
-| CC | 0–127 | 11 | MIDI CC for the treadle |
-| SW CC | 0–127 | 64 | MIDI CC for the GATE/LATCH switch |
-| MODE | Auto/Gate/Latch/Always | Auto | Engage logic |
-| RELEASE | 0–2000 ms | 400 | Auto mode: heel time before bypass |
-| HEEL | 0–10 | 0.5 | Auto mode: treadle value counted as heel |
+| CC | 0–127 | 11 | MIDI CC for the treadle (setup: host/settings) |
+| SW CC | 0–127 | 64 | MIDI CC for the GATE/LATCH switch (setup) |
+| MODE | Auto/Gate/Latch/Always | Auto | Engage logic (setup) |
+| RELEASE | 0–2000 ms | 400 | Auto mode: heel time before bypass (setup) |
+| HEEL | 0–10 | 0.5 | Auto mode: treadle value counted as heel (setup) |
 
 ## Presets
 
@@ -141,13 +141,17 @@ the pedals has published artist settings, so no artist values are invented.
 ## GUI
 
 The UI is drawn with cairo in a 320×825 design space and is resizable
-(aspect kept, from 0.5×, HiDPI aware). The treadle is a top-down rocker
-with an exaggerated keystone: the pressed end is the near/wide end and the
-raised end recedes and narrows, with the heel at the bottom and the toe at
-the top. Drag it up for the toe or down for the heel (Shift for fine),
-wheel, or double-click to reset. Clicking a rotary selector advances it;
-the MODEL strip prints the current model name; the bypass pill toggles the
-host bypass.
+(aspect kept, from 0.5×, HiDPI aware). The faceplate is deliberately
+clean: no screws, no surround plate and no MIDI panel, so the extra height
+goes to the treadle. It is a top-down rocker with an exaggerated keystone:
+the pressed end is the near/wide end and the raised end recedes and
+narrows, with the heel at the bottom and the toe at the top. Drag it up
+for the toe or down for the heel (Shift for fine), wheel, or double-click
+to reset. Clicking a rotary selector advances it; the MODEL strip prints
+the current model name; the ACTIVE lamp sits between MODEL and RANGE. The
+MIDI CC/switch, mode, release and heel controls are setup parameters in
+the host's parameter list / mod-ui's settings panel, not on the faceplate;
+the host's bypass is in the same place.
 
 The modgui's treadle is an **inline SVG** driven by
 `modgui/whycry.js` through mod-ui's `modgui:javascript` hook — not a film

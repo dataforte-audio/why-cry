@@ -118,7 +118,7 @@ static std::string treadle_svg(double u)
     const std::string rd = svg_round_poly(rim, 4, RIM_CORNER);
 
     std::string s;
-    s += "<svg class=\"wc-treadle\" viewBox=\"25 40 270 375\" "
+    s += "<svg class=\"wc-treadle\" viewBox=\"25 40 270 475\" "
          "xmlns=\"http://www.w3.org/2000/svg\">\n";
     s += "  <defs>\n"
          "    <linearGradient id=\"wcRim\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n"
@@ -302,11 +302,6 @@ static bool write_modgui_text(const std::string& dir)
         { "wc-q",      "q" },
         { "wc-level",  "level" },
         { "wc-mix",    "mix" },
-        { "wc-cc",     "midi_cc" },
-        { "wc-sw",     "midi_sw" },
-        { "wc-mode",   "midi_mode" },
-        { "wc-rel",    "release" },
-        { "wc-heel",   "heel" },
     };
 
     std::string html =
@@ -320,8 +315,7 @@ static bool write_modgui_text(const std::string& dir)
                 "\" mod-role=\"input-control-port\" mod-port-symbol=\"" + p.sym +
                 "\" mod-widget=\"film\"></div>\n";
     html +=
-        "    <div class=\"wc-led mod-light\" mod-role=\"bypass-light\"></div>\n"
-        "    <div class=\"wc-bypass\" mod-role=\"input-control-port\" mod-port-symbol=\"lv2_enabled\" mod-widget=\"film\"></div>\n";
+        "    <div class=\"wc-led mod-light\" mod-role=\"bypass-light\"></div>\n";
     html += kJacks;
     html += "</div>\n";
 
@@ -329,39 +323,27 @@ static bool write_modgui_text(const std::string& dir)
     css += ".wc-pedal { position: relative; width: " + px(W) + "; height: " + px(H) +
            "; background-image: url(/resources/pedal.png{{{ns}}}); background-size: " +
            px(W) + " " + px(H) + "; background-repeat: no-repeat; }\n";
-    css += ".wc-pedal .wc-treadle { position: absolute; " + place_box(25.0, 40.0, 270.0, 375.0) +
+    css += ".wc-pedal .wc-treadle { position: absolute; " + place_box(25.0, 40.0, 270.0, 475.0) +
            " z-index: 21; pointer-events: all; touch-action: none; cursor: ns-resize; }\n";
     css += ".wc-pedal .wc-model, .wc-pedal .wc-range, .wc-pedal .wc-q, .wc-pedal .wc-level,"
-           " .wc-pedal .wc-mix, .wc-pedal .wc-cc, .wc-pedal .wc-sw, .wc-pedal .wc-mode,"
-           " .wc-pedal .wc-rel, .wc-pedal .wc-heel, .wc-pedal .wc-led, .wc-pedal .wc-bypass"
+           " .wc-pedal .wc-mix, .wc-pedal .wc-led"
            " { position: absolute; cursor: pointer; z-index: 21; }\n";
 
     // MODEL strip includes the current name below the knob
-    css += ".wc-pedal .wc-model { " + place(75.0, 555.0, 110.0, 100.0) +
+    css += ".wc-pedal .wc-model { " + place(75.0, 625.0, 110.0, 100.0) +
            " " + film("model.png", 6, 110.0, 100.0) + " }\n";
-    css += ".wc-pedal .wc-range { " + place(245.0, 550.0, SEL_BOX, SEL_BOX) +
+    css += ".wc-pedal .wc-range { " + place(245.0, 620.0, SEL_BOX, SEL_BOX) +
            " " + film("sel6.png", 6, SEL_BOX, SEL_BOX) + " }\n";
-    css += ".wc-pedal .wc-q { " + place(75.0, 641.25, BIG_BOX, BIG_BOX) +
+    css += ".wc-pedal .wc-q { " + place(75.0, 720.0, BIG_BOX, BIG_BOX) +
            " " + film("knob.png", KNOB_FRAMES, BIG_BOX, BIG_BOX) + " }\n";
-    css += ".wc-pedal .wc-level { " + place(160.0, 641.25, BIG_BOX, BIG_BOX) +
+    css += ".wc-pedal .wc-level { " + place(160.0, 720.0, BIG_BOX, BIG_BOX) +
            " " + film("knob.png", KNOB_FRAMES, BIG_BOX, BIG_BOX) + " }\n";
-    css += ".wc-pedal .wc-mix { " + place(245.0, 641.25, BIG_BOX, BIG_BOX) +
+    css += ".wc-pedal .wc-mix { " + place(245.0, 720.0, BIG_BOX, BIG_BOX) +
            " " + film("knob.png", KNOB_FRAMES, BIG_BOX, BIG_BOX) + " }\n";
 
-    const double sx[4] = { 45.0, 102.5, 217.5, 275.0 };
-    const char* scls[4] = { "wc-cc", "wc-sw", "wc-rel", "wc-heel" };
-    for (int i = 0; i < 4; ++i)
-        css += std::string(".wc-pedal .") + scls[i] + " { " +
-               place(sx[i], 761.25, SMALL_BOX, SMALL_BOX) + " " +
-               film("knob_small.png", KNOB_FRAMES, SMALL_BOX, SMALL_BOX) + " }\n";
-    css += ".wc-pedal .wc-mode { " + place(160.0, 761.25, SMALL_BOX, SMALL_BOX) +
-           " " + film("sel4.png", 4, SMALL_BOX, SMALL_BOX) + " }\n";
-
-    css += ".wc-pedal .wc-led.mod-light { " + place(160.0, 491.25, LED_BOX, LED_BOX) +
+    css += ".wc-pedal .wc-led.mod-light { " + place(160.0, 620.0, LED_BOX, LED_BOX) +
            " " + film("led.png", 2, LED_BOX, LED_BOX) + " }\n";
     css += ".wc-pedal .wc-led.mod-light.on { background-position: -" + px(LED_BOX) + " 0px; }\n";
-    css += ".wc-pedal .wc-bypass { " + place(160.0, 801.25, BYPASS_W, BYPASS_H) +
-           " " + film("bypass.png", 2, BYPASS_W, BYPASS_H) + " }\n";
     css += ".wc-pedal .mod-pedal-input, .wc-pedal .mod-pedal-output { top: " + px(190.0) + "; }\n";
 
     const std::string ttl =
@@ -457,26 +439,17 @@ int main(int argc, char** argv)
     ok &= strip(dir + "/knob.png", KNOB_FRAMES, BIG_BOX, BIG_BOX, sc, [](cairo_t* cr, int i) {
         knob(cr, 0, 0, BIG_R, i / double(KNOB_FRAMES - 1), false);
     });
-    ok &= strip(dir + "/knob_small.png", KNOB_FRAMES, SMALL_BOX, SMALL_BOX, sc, [](cairo_t* cr, int i) {
-        knob(cr, 0, 0, SMALL_R, i / double(KNOB_FRAMES - 1), false);
-    });
     ok &= strip(dir + "/sel6.png", 6, SEL_BOX, SEL_BOX, sc, [](cairo_t* cr, int i) {
         knob(cr, 0, 0, SEL_R, i / 5.0, true);
     });
     ok &= strip(dir + "/model.png", 6, 110.0, 100.0, sc, [](cairo_t* cr, int i) {
         knob(cr, 0, -5.0, SEL_R, i / 5.0, true);
-        text(cr, "MODEL", 0, 30.0, 8, kSoft, kCenter, true, "DejaVu Sans", 62.0, 0.0);
+        text(cr, "MODEL", 0, 31.0, 8, kSoft, kCenter, true, "DejaVu Sans", 62.0, 0.0);
         text(cr, kModelNames[i], 0, 46.0, 9, kOrange, kCenter, true,
              "DejaVu Sans", 100.0, 0.0);
     });
-    ok &= strip(dir + "/sel4.png", 4, SMALL_BOX, SMALL_BOX, sc, [](cairo_t* cr, int i) {
-        knob(cr, 0, 0, SMALL_R, i / 3.0, true);
-    });
     ok &= strip(dir + "/led.png", 2, LED_BOX, LED_BOX, sc, [](cairo_t* cr, int i) {
         led(cr, 0, 0, i == 1);
-    });
-    ok &= strip(dir + "/bypass.png", 2, BYPASS_W, BYPASS_H, sc, [](cairo_t* cr, int i) {
-        bypass_thumb(cr, i == 0 ? -14.25 : 14.25, 0.0);
     });
 
     ok &= pedal(dir + "/screenshot.png", kLayerAll, CSS_SCALE);

@@ -7,7 +7,7 @@
   var shade = svg.querySelector('.wc-shade');
   var ribs = svg.querySelectorAll('.wc-rib');
   var his = svg.querySelectorAll('.wc-rib-hi');
-  var CX=160, PAD_TOP=80, PAD_BOT=372;
+  var CX=160, PAD_TOP=80, PAD_BOT=482;
   var RIM_W=8, RIM_Y=6, PAD_CORNER=10, RIM_CORNER=12;
   var T0=72, TK=24, B0=106, BK=16;
 

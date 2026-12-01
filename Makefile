@@ -139,17 +139,15 @@ test-ui: ttl
 	  $(CURDIR)/$(BUNDLE)/$(PLUG)_ui.so http://dataforte.net/plugins/$(PLUG) \
 	  $(CURDIR)/$(BUNDLE)/ 320x825 portmap:lv2_enabled=14 \
 	  size:320x825 shot:$(UI_SHOTS)/default.png \
-	  set:3=5 set:4=0 set:5=5 set:6=2 set:7=5 set:8=10 set:9=11 set:10=64 \
-	  set:11=0 set:12=400 set:13=0.5 set:14=0 shot:$(UI_SHOTS)/host-values.png \
-	  drag:160,226,-80 expect:3\>7 \
-	  wheel:75,641,5 expect:5\>5 \
-	  drag:75,641,-60 expect:5\>7 dclick:75,641 expect:5=10 \
-	  click:75,550 expect:4=1 \
-	  click:245,550 expect:6=3 \
-	  click:160,801 expect:14=1 \
+	  set:3=5 set:4=0 set:5=5 set:6=2 set:7=5 set:8=10 set:14=0 \
+	  shot:$(UI_SHOTS)/host-values.png \
+	  drag:160,281,-80 expect:3\>7 \
+	  wheel:75,720,5 expect:5\>5 \
+	  drag:75,720,-60 expect:5\>7 dclick:75,720 expect:5=10 \
+	  click:75,620 expect:4=1 \
+	  click:245,620 expect:6=3 \
 	  resize:640x1650 size:640x1650 shot:$(UI_SHOTS)/640x1650.png \
-	  resize:500x300 shot:$(UI_SHOTS)/500x300-letterbox.png \
-	  click:160,801 expect:14=0
+	  resize:500x300 shot:$(UI_SHOTS)/500x300-letterbox.png
 
 # CLAP: load through the factory, activate, process, list parameters
 test-clap: ttl
@@ -174,8 +172,7 @@ test-modgui: build/render_modgui
 	build/render_modgui --preview build/modgui-ref.png 1.6 5.0 0 10.0 2.0 5.0 10.0 11 64 0 400 0.5 0 > /dev/null
 	python3 tests/modgui_check.py modgui build build/modgui-ref.png \
 	  wah=5.0:0:10 model=0:0:5 q=10:0:10 range=2:0:5 level=5:0:10 mix=10:0:10 \
-	  midi_cc=11:0:127 midi_sw=64:0:127 midi_mode=0:0:3 release=400:0:2000 heel=0.5:0:10 \
-	  lv2_enabled=1:0:1 led=on
+	  led=on
 
 clean:
 	$(MAKE) -C plugins/WhyCry clean
