@@ -21,10 +21,11 @@
       <stop offset="1" stop-color="#000" stop-opacity=".55"/>
     </linearGradient>
   </defs>
+  <clipPath id="wcPadClip"><path class="wc-pad-clip" d="M75.65 89.99 Q76.00 80.00 86.00 80.00 L234.00 80.00 Q244.00 80.00 244.35 89.99 L257.65 472.01 Q258.00 482.00 248.00 482.00 L72.00 482.00 Q62.00 482.00 62.35 472.01 Z"/></clipPath>
   <path class="wc-rim" d="M67.59 87.99 Q68.00 76.00 80.00 76.00 L240.00 76.00 Q252.00 76.00 252.41 87.99 L265.59 474.01 Q266.00 486.00 254.00 486.00 L66.00 486.00 Q54.00 486.00 54.41 474.01 Z" fill="url(#wcRim)" stroke="#020404" stroke-width="1"/>
   <path class="wc-pad" d="M75.65 89.99 Q76.00 80.00 86.00 80.00 L234.00 80.00 Q244.00 80.00 244.35 89.99 L257.65 472.01 Q258.00 482.00 248.00 482.00 L72.00 482.00 Q62.00 482.00 62.35 472.01 Z" fill="url(#wcPad)" stroke="#1d2427" stroke-width=".8"/>
   <path class="wc-shade" d="M75.65 89.99 Q76.00 80.00 86.00 80.00 L234.00 80.00 Q244.00 80.00 244.35 89.99 L257.65 472.01 Q258.00 482.00 248.00 482.00 L72.00 482.00 Q62.00 482.00 62.35 472.01 Z" fill="url(#wcShadeTop)" opacity="0"/>
-  <g class="wc-ribs" stroke-linecap="butt">
+  <g class="wc-ribs" clip-path="url(#wcPadClip)" stroke-linecap="butt">
     <line class="wc-rib" x1="76.00" y1="78.0" x2="62.00" y2="484.0" stroke="#040607" stroke-width="2"/>
     <line class="wc-rib-hi" x1="77.40" y1="78.0" x2="63.40" y2="484.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
     <line class="wc-rib" x1="85.33" y1="78.0" x2="72.89" y2="484.0" stroke="#040607" stroke-width="2"/>

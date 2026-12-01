@@ -410,7 +410,13 @@ inline void treadle(cairo_t* cr, const double u)
         cairo_restore(cr);
     }
 
-    // rubber ribs (vertical in the treadle; they converge with the taper)
+    // rubber ribs (vertical in the treadle; they converge with the taper).
+    // Clip them to the rounded pad: without this the outermost ribs run
+    // into the chrome rim at the corners, where the pad curves away.
+    cairo_save(cr);
+    cairo_new_path(cr);
+    rounded_poly(cr, pad, 4, PAD_CORNER);
+    cairo_clip(cr);
     cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT);
     for (int i = 0; i < 19; ++i) {
         const double f = -1.0 + 2.0 * i / 18.0;
@@ -427,6 +433,7 @@ inline void treadle(cairo_t* cr, const double u)
         cairo_line_to(cr, x2 + 1.4, PAD_BOT + 2.0);
         cairo_stroke(cr);
     }
+    cairo_restore(cr);
 }
 
 // ---- layers ----------------------------------------------------------

@@ -140,12 +140,13 @@ static std::string treadle_svg(double u)
          "      <stop offset=\"1\" stop-color=\"#000\" stop-opacity=\".55\"/>\n"
          "    </linearGradient>\n"
          "  </defs>\n";
+    s += "  <clipPath id=\"wcPadClip\"><path class=\"wc-pad-clip\" d=\"" + pd + "\"/></clipPath>\n";
     s += "  <path class=\"wc-rim\" d=\"" + rd + "\" fill=\"url(#wcRim)\" "
          "stroke=\"#020404\" stroke-width=\"1\"/>\n";
     s += "  <path class=\"wc-pad\" d=\"" + pd + "\" fill=\"url(#wcPad)\" "
          "stroke=\"#1d2427\" stroke-width=\".8\"/>\n";
     s += "  <path class=\"wc-shade\" d=\"" + pd + "\" fill=\"url(#wcShadeTop)\" opacity=\"0\"/>\n";
-    s += "  <g class=\"wc-ribs\" stroke-linecap=\"butt\">\n";
+    s += "  <g class=\"wc-ribs\" clip-path=\"url(#wcPadClip)\" stroke-linecap=\"butt\">\n";
     for (int i = 0; i < RIBS; ++i) {
         const double f = -1.0 + 2.0 * i / (RIBS - 1);
         const double x1 = TREAD_CX + f * g.top;
@@ -179,6 +180,7 @@ static std::string treadle_js()
     js += "  if (!svg) return;\n";
     js += "  var rim = svg.querySelector('.wc-rim'), pad = svg.querySelector('.wc-pad');\n";
     js += "  var shade = svg.querySelector('.wc-shade');\n";
+    js += "  var clip = svg.querySelector('.wc-pad-clip');\n";
     js += "  var ribs = svg.querySelectorAll('.wc-rib');\n";
     js += "  var his = svg.querySelectorAll('.wc-rib-hi');\n";
     js += "  var CX=" + cx + ", PAD_TOP=" + pt + ", PAD_BOT=" + pb + ";\n";
@@ -215,6 +217,7 @@ static std::string treadle_js()
     pad.setAttribute('d', pd);
     rim.setAttribute('d', rd);
     shade.setAttribute('d', pd);
+    if (clip) clip.setAttribute('d', pd);
     shade.setAttribute('fill', u < 0.5 ? 'url(#wcShadeTop)' : 'url(#wcShadeBottom)');
     shade.setAttribute('opacity', Math.min(1, Math.abs(u - 0.5) * 2));
     for (var i = 0; i < ribs.length; ++i) {

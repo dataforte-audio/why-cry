@@ -5,6 +5,7 @@
   if (!svg) return;
   var rim = svg.querySelector('.wc-rim'), pad = svg.querySelector('.wc-pad');
   var shade = svg.querySelector('.wc-shade');
+  var clip = svg.querySelector('.wc-pad-clip');
   var ribs = svg.querySelectorAll('.wc-rib');
   var his = svg.querySelectorAll('.wc-rib-hi');
   var CX=160, PAD_TOP=80, PAD_BOT=482;
@@ -41,6 +42,7 @@
     pad.setAttribute('d', pd);
     rim.setAttribute('d', rd);
     shade.setAttribute('d', pd);
+    if (clip) clip.setAttribute('d', pd);
     shade.setAttribute('fill', u < 0.5 ? 'url(#wcShadeTop)' : 'url(#wcShadeBottom)');
     shade.setAttribute('opacity', Math.min(1, Math.abs(u - 0.5) * 2));
     for (var i = 0; i < ribs.length; ++i) {

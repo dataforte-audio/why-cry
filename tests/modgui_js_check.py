@@ -44,7 +44,8 @@ var svg = root.querySelector('.wc-treadle');
 var pad = root.querySelector('.wc-pad');
 var rim = root.querySelector('.wc-rim');
 var shade = root.querySelector('.wc-shade');
-if (!svg || !pad || !rim || !shade) {
+var clip = root.querySelector('.wc-pad-clip');
+if (!svg || !pad || !rim || !shade || !clip) {
   document.title = 'FAIL no-svg';
 } else {
   function call(type, symbol, value) {
@@ -54,19 +55,23 @@ if (!svg || !pad || !rim || !shade) {
   }
   call('start');
   var d5 = pad.getAttribute('d'), r5 = rim.getAttribute('d'), s5 = shade.getAttribute('d');
+  var c5 = clip.getAttribute('d');
   var t5 = parseFloat(svg.getAttribute('data-top')), b5 = parseFloat(svg.getAttribute('data-bot'));
   call('change', 'wah', 0);
   var d0 = pad.getAttribute('d'), r0 = rim.getAttribute('d'), s0 = shade.getAttribute('d');
+  var c0 = clip.getAttribute('d');
   var t0 = parseFloat(svg.getAttribute('data-top')), b0 = parseFloat(svg.getAttribute('data-bot'));
   call('change', 'wah', 10);
   var d10 = pad.getAttribute('d'), r10 = rim.getAttribute('d'), s10 = shade.getAttribute('d');
+  var c10 = clip.getAttribute('d');
   var t10 = parseFloat(svg.getAttribute('data-top')), b10 = parseFloat(svg.getAttribute('data-bot'));
   var ok = (t0 < t5 && t5 < t10) && (b0 > b5 && b5 > b10) &&
            d0 !== d5 && d10 !== d5 && r0 !== r5 && r10 !== r5 &&
-           s0 !== s5 && s10 !== s5;
+           s0 !== s5 && s10 !== s5 && c0 !== c5 && c10 !== c5;
   document.title = ok ? 'PASS' :
     ('FAIL ' + [t0, t5, t10, b0, b5, b10].join('|') + ' ' +
-     [d0 !== d5, d10 !== d5, r0 !== r5, r10 !== r5, s0 !== s5, s10 !== s5].join(''));
+     [d0 !== d5, d10 !== d5, r0 !== r5, r10 !== r5, s0 !== s5, s10 !== s5,
+      c0 !== c5, c10 !== c5].join(''));
 }
 </script>
 """ % js
