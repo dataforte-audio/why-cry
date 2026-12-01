@@ -125,13 +125,8 @@ protected:
         double pixelsPerTravel = 200.0 * fScale;
         if (ev.mod & kModifierShift)
             pixelsPerTravel *= 10.0;
-        const double dx = ev.pos.getX() - fDragX;
-        const double dy = fDragY - ev.pos.getY();
-        // the treadle slot is horizontal but a vertical drag feels natural
-        // too; use the dominant axis.  Right or up = toe.
-        const double d = (c->kind == wc_art::kTreadle)
-                             ? (std::fabs(dx) >= std::fabs(dy) ? dx : dy)
-                             : dy;
+        // the treadle is a vertical rocker: up = toe, down = heel
+        const double d = fDragY - ev.pos.getY();
         const double dv = d / pixelsPerTravel * span;
         setValue(fDragging, static_cast<float>(fDragValue + dv), false);
         return true;

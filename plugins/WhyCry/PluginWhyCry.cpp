@@ -224,6 +224,7 @@ protected:
         fSwOn = false;
         fSwEdge = false;
         fMoved = false;
+        fParamMoved = false;
         fEngaged = (std::lround(fParams[kParamMidiMode]) == kModeAlways);
         updateCoeffs(true);
     }
@@ -235,8 +236,15 @@ protected:
 
     void setParameterValue(const uint32_t index, const float value) override
     {
-        if (index < kParamCount)
+        if (index < kParamCount) {
+            // a host/UI-driven treadle move counts as activity for AUTO.
+            // loadProgram() writes fParams directly, so presets do not
+            // engage the effect by accident.
+            if (index == kParamWah && fActivated &&
+                std::fabs(value - fParams[kParamWah]) > 0.01f)
+                fParamMoved = true;
             fParams[index] = value;
+        }
     }
 
     void activate() override
@@ -248,6 +256,8 @@ protected:
         fSwOn = false;
         fSwEdge = false;
         fMoved = false;
+        fParamMoved = false;
+        fActivated = true;
         fEngaged = (std::lround(fParams[kParamMidiMode]) == kModeAlways);
         fWet = fEngaged ? 1.0f : 0.0f;
         updateCoeffs(true);
@@ -255,6 +265,7 @@ protected:
 
     void deactivate() override
     {
+        fActivated = false;
         if (fDsp->activate_plugin != nullptr)
             fDsp->activate_plugin(false, fDsp);
     }
@@ -354,9 +365,11 @@ private:
     double fWahSmoothed = 5.0;
     double fHeelTime = 0.0;          // samples parked at the heel
     bool fEngaged = false;
+    bool fActivated = false;
     bool fSwOn = false;
     bool fSwEdge = false;
     bool fMoved = false;
+    bool fParamMoved = false;
     float fWet = 0.0f;
     float fFadeStep = 0.002f;
 
@@ -394,7 +407,7 @@ private:
             fHeelTime = 0.0;
             break;
         default: // AUTO
-            if (fMoved && fParams[kParamWah] > heel)
+            if ((fMoved || fParamMoved) && fParams[kParamWah] > heel)
             {
                 fEngaged = true;
                 fHeelTime = 0.0;
@@ -419,6 +432,7 @@ private:
         }
         fSwEdge = false;
         fMoved = false;
+        fParamMoved = false;
     }
 
     void updateCoeffs(const bool force)

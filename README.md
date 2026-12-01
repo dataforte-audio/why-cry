@@ -94,10 +94,14 @@ bypassed.
 
 > **UI note:** the plugin's MIDI CC updates the audio and its internal
 > WAH value, but a host does not necessarily echo a plugin-side value back
-> to the GUI. For the on-screen treadle to follow the pedal, map the same
-> CC to the WAH parameter in mod-ui's MIDI learn (the auto-engage still
-> works without that mapping). The ACTIVE lamp follows the host bypass.
-> The WAH parameter can also be automated normally.
+> to the GUI. For the on-screen treadle (desktop or modgui) to follow the
+> pedal, map the same CC to the WAH parameter in mod-ui's MIDI learn; the
+> modgui JS then receives the host `change` and animates the SVG. The
+> auto-engage works without that mapping. A host/UI WAH change after
+> activation also counts as activity in AUTO (but loading a preset does
+> not), so dragging the on-screen treadle plays the effect. The ACTIVE
+> lamp follows the host bypass. The WAH parameter can also be automated
+> normally.
 
 ## Controls
 
@@ -136,13 +140,23 @@ the pedals has published artist settings, so no artist values are invented.
 
 ## GUI
 
-The UI is drawn with cairo in a 320×640 design space and is resizable
-(aspect kept, from 0.5×, HiDPI aware). The treadle is the wide
-chrome-framed slot: drag it right or up for the toe (Shift for fine),
+The UI is drawn with cairo in a 320×825 design space and is resizable
+(aspect kept, from 0.5×, HiDPI aware). The treadle is a top-down rocker
+with an exaggerated keystone: the pressed end is the near/wide end and the
+raised end recedes and narrows, with the heel at the bottom and the toe at
+the top. Drag it up for the toe or down for the heel (Shift for fine),
 wheel, or double-click to reset. Clicking a rotary selector advances it;
-the bypass pill toggles the host bypass. The LEDs and the moving parts are
-drawn by the same code that renders the modgui film strips, so the desktop
-GUI and the modgui are pixel-matched (`make modgui`).
+the MODEL strip prints the current model name; the bypass pill toggles the
+host bypass.
+
+The modgui's treadle is an **inline SVG** driven by
+`modgui/whycry.js` through mod-ui's `modgui:javascript` hook — not a film
+strip. The JS receives `start` (initial port values) and `change`
+(host/UI/MIDI-mapped value updates), redraws the rim, pad, tilt shadow and
+19 converging ribs, and makes the treadle draggable (`set_port_value`).
+The static faceplate is still the cairo artwork; the desktop UI renders
+the same projection in `Artwork.hpp`, so both move identically. The model
+and range selectors, knobs and setup strip remain film strips.
 
 Linux LV2 UIs are `ui:X11UI`; Wayland works through XWayland (LV2 has no
 Wayland UI type). The maker line is the **Bitcount Grid Double** wordmark
@@ -177,8 +191,8 @@ through the atom sequence port (the way mod-host does) and checks:
 - the sweep direction and range for all six models (heel low, toe high);
 - the model voicings (Original < Classic, Brit lower still, Bass lowest);
 - RANGE and Q behaviour;
-- AUTO engage from a treadle CC, the release at heel after RELEASE ms,
-  re-engagement, and GATE/LATCH/ALWAYS;
+- AUTO engage from a treadle CC or a host/UI WAH parameter change, the
+  release at heel after RELEASE ms, re-engagement, and GATE/LATCH/ALWAYS;
 - exact dry through `lv2:enabled`, silence, 2048 blocks of noise with
   random model/WAH/Q/RANGE, and 44.1/88.2/96/192 kHz.
 
@@ -186,7 +200,9 @@ through the atom sequence port (the way mod-host does) and checks:
 `make test-ui` drives the real UI under Xvfb with XTest (treadle drag, knob
 drag/wheel/double-click, selectors, bypass, resizing); `make test-modgui`
 renders the modgui in headless Chrome and compares every control with the
-cairo artwork.
+cairo artwork; `make test-modgui-js` loads `icon.html` + `whycry.js` in
+Chrome, calls the modgui JS with `start` and WAH 0/10, and checks that the
+SVG paths change and that the taper reverses (top grows, bottom shrinks).
 
 Measured on an x86-64 host at 48 kHz: **0.041 % of one core** with a static
 treadle and **0.055 %** with the treadle moving every block (the circuit
@@ -205,17 +221,19 @@ whycry/
 ├── plugins/WhyCry/
 │   ├── WahCoeffs.hpp        generated circuit coefficients
 │   ├── PluginWhyCry.cpp     DPF wrapper, MIDI engine, cascade solver
-│   ├── Artwork.hpp          cairo pedal face (shared with the modgui)
+│   ├── Artwork.hpp          cairo pedal face + treadle projection
 │   ├── UIWhyCry.cpp         scalable UI
 │   ├── Presets.hpp          generated preset table
 │   └── BrandPath.hpp        baked "dataforte" wordmark
 ├── presets/whycry.json      preset source of truth
 ├── tools/gen_tf.py          symbolic circuit solver
-├── tools/render_modgui.cpp  modgui images + CSS/TTL
+├── tools/render_modgui.cpp  modgui images, inline SVG, JS, CSS/TTL
 ├── tools/gen_presets.py, gen_brand.py
 ├── tests/wc_test.c          LV2 + MIDI harness
 ├── tests/wc_cpu.c           CPU measurement
-└── modgui/                  rendered modgui (checked in)
+├── tests/modgui_js_check.py treadle SVG/JS check
+├── design/treadle-preview.svg  three-state perspective study
+└── modgui/                  rendered modgui (checked in, incl. whycry.js)
 ```
 
 ## Deviations and estimates

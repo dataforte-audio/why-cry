@@ -271,6 +271,22 @@ main(int argc, char **argv)
     check(fin && r > 0.02, msg);
   }
 
+  /* --- AUTO: a host/UI parameter change counts as activity --------- */
+  {
+    defaults();
+    ctrl[MIDI_MODE] = 0.0f; ctrl[RELEASE] = 300.0f; ctrl[WAH] = 0.0f;
+    advance(h, (long)(0.6 * SR));
+    r = sine_rms(h, SR, 800, 0.3, 0.2, &fin);
+    check(fin && fabs(r - 0.3 / sqrt(2.0)) < 0.02, "AUTO: heel before host move = dry");
+    ctrl[WAH] = 8.0f;
+    r = sine_rms(h, SR, 800, 0.3, 0.4, &fin);
+    check(fin && r > 0.001, "AUTO: host WAH change engages");
+    ctrl[WAH] = 0.0f;
+    advance(h, (long)(0.5 * SR));
+    r = sine_rms(h, SR, 800, 0.3, 0.2, &fin);
+    check(fin && fabs(r - 0.3 / sqrt(2.0)) < 0.02, "AUTO: host WAH at heel releases");
+  }
+
   /* --- exact dry through lv2:enabled ------------------------------- */
   enabled = 0.0f;
   advance(h, (long)(0.05 * SR));

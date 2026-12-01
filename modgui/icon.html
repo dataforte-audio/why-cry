@@ -1,6 +1,70 @@
 <div class="mod-pedal wc-pedal">
     <div mod-role="drag-handle" class="mod-drag-handle"></div>
-    <div class="wc-wah" mod-role="input-control-port" mod-port-symbol="wah" mod-widget="film"></div>
+<svg class="wc-treadle" viewBox="25 40 270 375" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wcRim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b8c5c1"/><stop offset=".16" stop-color="#5a6663"/>
+      <stop offset=".72" stop-color="#232b2b"/><stop offset="1" stop-color="#0b1011"/>
+    </linearGradient>
+    <linearGradient id="wcPad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12181a"/><stop offset=".5" stop-color="#0a0e0f"/>
+      <stop offset="1" stop-color="#06090a"/>
+    </linearGradient>
+    <linearGradient id="wcShadeTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".55"/>
+      <stop offset=".45" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".06"/>
+    </linearGradient>
+    <linearGradient id="wcShadeBottom" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".06"/>
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".55"/>
+    </linearGradient>
+  </defs>
+  <path class="wc-rim" d="M67.44 87.99 Q68.00 76.00 80.00 76.00 L240.00 76.00 Q252.00 76.00 252.56 87.99 L265.44 364.01 Q266.00 376.00 254.00 376.00 L66.00 376.00 Q54.00 376.00 54.56 364.01 Z" fill="url(#wcRim)" stroke="#020404" stroke-width="1"/>
+  <path class="wc-pad" d="M75.52 89.99 Q76.00 80.00 86.00 80.00 L234.00 80.00 Q244.00 80.00 244.48 89.99 L257.52 362.01 Q258.00 372.00 248.00 372.00 L72.00 372.00 Q62.00 372.00 62.48 362.01 Z" fill="url(#wcPad)" stroke="#1d2427" stroke-width=".8"/>
+  <path class="wc-shade" d="M75.52 89.99 Q76.00 80.00 86.00 80.00 L234.00 80.00 Q244.00 80.00 244.48 89.99 L257.52 362.01 Q258.00 372.00 248.00 372.00 L72.00 372.00 Q62.00 372.00 62.48 362.01 Z" fill="url(#wcShadeTop)" opacity="0"/>
+  <g class="wc-ribs" stroke-linecap="butt">
+    <line class="wc-rib" x1="76.00" y1="78.0" x2="62.00" y2="374.0" stroke="#040607" stroke-width="2"/>
+    <line class="wc-rib-hi" x1="77.40" y1="78.0" x2="63.40" y2="374.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+    <line class="wc-rib" x1="85.33" y1="78.0" x2="72.89" y2="374.0" stroke="#040607" stroke-width="2"/>
+    <line class="wc-rib-hi" x1="86.73" y1="78.0" x2="74.29" y2="374.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+    <line class="wc-rib" x1="94.67" y1="78.0" x2="83.78" y2="374.0" stroke="#040607" stroke-width="2"/>
+    <line class="wc-rib-hi" x1="96.07" y1="78.0" x2="85.18" y2="374.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+    <line class="wc-rib" x1="104.00" y1="78.0" x2="94.67" y2="374.0" stroke="#040607" stroke-width="2"/>
+    <line class="wc-rib-hi" x1="105.40" y1="78.0" x2="96.07" y2="374.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+    <line class="wc-rib" x1="113.33" y1="78.0" x2="105.56" y2="374.0" stroke="#040607" stroke-width="2"/>
+    <line class="wc-rib-hi" x1="114.73" y1="78.0" x2="106.96" y2="374.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+    <line class="wc-rib" x1="122.67" y1="78.0" x2="116.44" y2="374.0" stroke="#040607" stroke-width="2"/>
+    <line class="wc-rib-hi" x1="124.07" y1="78.0" x2="117.84" y2="374.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+    <line class="wc-rib" x1="132.00" y1="78.0" x2="127.33" y2="374.0" stroke="#040607" stroke-width="2"/>
+    <line class="wc-rib-hi" x1="133.40" y1="78.0" x2="128.73" y2="374.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+    <line class="wc-rib" x1="141.33" y1="78.0" x2="138.22" y2="374.0" stroke="#040607" stroke-width="2"/>
+    <line class="wc-rib-hi" x1="142.73" y1="78.0" x2="139.62" y2="374.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+    <line class="wc-rib" x1="150.67" y1="78.0" x2="149.11" y2="374.0" stroke="#040607" stroke-width="2"/>
+    <line class="wc-rib-hi" x1="152.07" y1="78.0" x2="150.51" y2="374.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+    <line class="wc-rib" x1="160.00" y1="78.0" x2="160.00" y2="374.0" stroke="#040607" stroke-width="2"/>
+    <line class="wc-rib-hi" x1="161.40" y1="78.0" x2="161.40" y2="374.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+    <line class="wc-rib" x1="169.33" y1="78.0" x2="170.89" y2="374.0" stroke="#040607" stroke-width="2"/>
+    <line class="wc-rib-hi" x1="170.73" y1="78.0" x2="172.29" y2="374.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+    <line class="wc-rib" x1="178.67" y1="78.0" x2="181.78" y2="374.0" stroke="#040607" stroke-width="2"/>
+    <line class="wc-rib-hi" x1="180.07" y1="78.0" x2="183.18" y2="374.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+    <line class="wc-rib" x1="188.00" y1="78.0" x2="192.67" y2="374.0" stroke="#040607" stroke-width="2"/>
+    <line class="wc-rib-hi" x1="189.40" y1="78.0" x2="194.07" y2="374.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+    <line class="wc-rib" x1="197.33" y1="78.0" x2="203.56" y2="374.0" stroke="#040607" stroke-width="2"/>
+    <line class="wc-rib-hi" x1="198.73" y1="78.0" x2="204.96" y2="374.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+    <line class="wc-rib" x1="206.67" y1="78.0" x2="214.44" y2="374.0" stroke="#040607" stroke-width="2"/>
+    <line class="wc-rib-hi" x1="208.07" y1="78.0" x2="215.84" y2="374.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+    <line class="wc-rib" x1="216.00" y1="78.0" x2="225.33" y2="374.0" stroke="#040607" stroke-width="2"/>
+    <line class="wc-rib-hi" x1="217.40" y1="78.0" x2="226.73" y2="374.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+    <line class="wc-rib" x1="225.33" y1="78.0" x2="236.22" y2="374.0" stroke="#040607" stroke-width="2"/>
+    <line class="wc-rib-hi" x1="226.73" y1="78.0" x2="237.62" y2="374.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+    <line class="wc-rib" x1="234.67" y1="78.0" x2="247.11" y2="374.0" stroke="#040607" stroke-width="2"/>
+    <line class="wc-rib-hi" x1="236.07" y1="78.0" x2="248.51" y2="374.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+    <line class="wc-rib" x1="244.00" y1="78.0" x2="258.00" y2="374.0" stroke="#040607" stroke-width="2"/>
+    <line class="wc-rib-hi" x1="245.40" y1="78.0" x2="259.40" y2="374.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+  </g>
+</svg>
     <div class="wc-model" mod-role="input-control-port" mod-port-symbol="model" mod-widget="film"></div>
     <div class="wc-range" mod-role="input-control-port" mod-port-symbol="range" mod-widget="film"></div>
     <div class="wc-q" mod-role="input-control-port" mod-port-symbol="q" mod-widget="film"></div>

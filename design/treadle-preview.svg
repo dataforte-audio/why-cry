@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="660" viewBox="0 0 780 660">
+<defs>
+  <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#27474a"/>
+    <stop offset=".55" stop-color="#163033"/>
+    <stop offset="1" stop-color="#0b1b1d"/>
+  </linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#b9c0bb"/>
+    <stop offset=".18" stop-color="#5a6663"/>
+    <stop offset=".75" stop-color="#232b2b"/>
+    <stop offset="1" stop-color="#0b1011"/>
+  </linearGradient>
+  <linearGradient id="pad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#12181a"/>
+    <stop offset=".5" stop-color="#0a0e0f"/>
+    <stop offset="1" stop-color="#06090a"/>
+  </linearGradient>
+  <linearGradient id="tilt0" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#000" stop-opacity=".55"/>
+    <stop offset=".55" stop-color="#000" stop-opacity=".05"/>
+    <stop offset="1" stop-color="#fff" stop-opacity=".05"/>
+  </linearGradient>
+  <linearGradient id="tilt1" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".06"/>
+    <stop offset=".45" stop-color="#000" stop-opacity=".05"/>
+    <stop offset="1" stop-color="#000" stop-opacity=".55"/>
+  </linearGradient>
+  <radialGradient id="screw" cx=".35" cy=".3" r=".75">
+    <stop offset="0" stop-color="#c7ccc8"/>
+    <stop offset="1" stop-color="#3a4341"/>
+  </radialGradient>
+  <radialGradient id="bg" cx=".5" cy=".35" r=".9">
+    <stop offset="0" stop-color="#203b3e"/>
+    <stop offset="1" stop-color="#0a1517"/>
+  </radialGradient>
+</defs>
+<rect width="780" height="660" fill="url(#bg)"/>
+<text x="24" y="22" font-family="DejaVu Sans Condensed" font-weight="bold" font-size="18"
+      fill="#e6e0d0">Why Cry? — treadle perspective</text>
+<text x="24" y="38" font-family="DejaVu Sans" font-size="10" fill="#8fb0ac">
+  exaggerated keystone: the pressed end is the near/wide end; the raised end recedes and narrows
+</text>
+<g transform="translate(15.00,0)">
+<path d="M 30.18 67.98 Q 31.00 46.00 53.00 46.00 L 177.00 46.00 Q 199.00 46.00 199.82 67.98 L 218.18 558.02 Q 219.00 580.00 197.00 580.00 L 33.00 580.00 Q 11.00 580.00 11.82 558.02 Z" fill="url(#shell)" stroke="#05090a" stroke-width="1.4"/>
+<path d="M 31.52 67.99 Q 32.26 48.00 52.26 48.00 L 177.74 48.00 Q 197.74 48.00 198.48 67.99 L 216.70 562.01 Q 217.44 582.00 197.44 582.00 L 32.56 582.00 Q 12.56 582.00 13.30 562.01 Z" fill="none" stroke="#8fa9a7" stroke-opacity=".35" stroke-width="1"/>
+<path d="M 36.39 93.99 Q 37.00 76.00 55.00 76.00 L 175.00 76.00 Q 193.00 76.00 193.61 93.99 L 208.39 530.01 Q 209.00 548.00 191.00 548.00 L 39.00 548.00 Q 21.00 548.00 21.61 530.01 Z" fill="#05090a" stroke="#020404" stroke-width="1.2"/>
+<path d="M 55.19 101.97 Q 56.00 90.00 68.00 90.00 L 162.00 90.00 Q 174.00 90.00 174.81 101.97 L 203.19 522.03 Q 204.00 534.00 192.00 534.00 L 38.00 534.00 Q 26.00 534.00 26.81 522.03 Z" fill="url(#rim)" stroke="#020404" stroke-width="1"/>
+<path d="M 62.31 105.98 Q 63.00 96.00 73.00 96.00 L 157.00 96.00 Q 167.00 96.00 167.69 105.98 L 196.31 518.02 Q 197.00 528.00 187.00 528.00 L 43.00 528.00 Q 33.00 528.00 33.69 518.02 Z" fill="url(#pad)" stroke="#1d2427" stroke-opacity=".55" stroke-width=".8"/>
+<clipPath id="clip15"><path d="M 62.31 105.98 Q 63.00 96.00 73.00 96.00 L 157.00 96.00 Q 167.00 96.00 167.69 105.98 L 196.31 518.02 Q 197.00 528.00 187.00 528.00 L 43.00 528.00 Q 33.00 528.00 33.69 518.02 Z"/></clipPath>
+<g clip-path="url(#clip15)">
+<rect x="23.0" y="88.0" width="184.0" height="448.0" fill="url(#tilt0)"/>
+<line x1="63.00" y1="94.0" x2="33.00" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="64.40" y1="94.0" x2="34.40" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="68.78" y1="94.0" x2="42.11" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="70.18" y1="94.0" x2="43.51" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="74.56" y1="94.0" x2="51.22" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="75.96" y1="94.0" x2="52.62" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="80.33" y1="94.0" x2="60.33" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="81.73" y1="94.0" x2="61.73" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="86.11" y1="94.0" x2="69.44" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="87.51" y1="94.0" x2="70.84" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="91.89" y1="94.0" x2="78.56" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="93.29" y1="94.0" x2="79.96" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="97.67" y1="94.0" x2="87.67" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="99.07" y1="94.0" x2="89.07" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="103.44" y1="94.0" x2="96.78" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="104.84" y1="94.0" x2="98.18" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="109.22" y1="94.0" x2="105.89" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="110.62" y1="94.0" x2="107.29" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="115.00" y1="94.0" x2="115.00" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="116.40" y1="94.0" x2="116.40" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="120.78" y1="94.0" x2="124.11" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="122.18" y1="94.0" x2="125.51" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="126.56" y1="94.0" x2="133.22" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="127.96" y1="94.0" x2="134.62" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="132.33" y1="94.0" x2="142.33" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="133.73" y1="94.0" x2="143.73" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="138.11" y1="94.0" x2="151.44" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="139.51" y1="94.0" x2="152.84" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="143.89" y1="94.0" x2="160.56" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="145.29" y1="94.0" x2="161.96" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="149.67" y1="94.0" x2="169.67" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="151.07" y1="94.0" x2="171.07" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="155.44" y1="94.0" x2="178.78" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="156.84" y1="94.0" x2="180.18" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="161.22" y1="94.0" x2="187.89" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="162.62" y1="94.0" x2="189.29" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="167.00" y1="94.0" x2="197.00" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="168.40" y1="94.0" x2="198.40" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+</g>
+<text x="115.0" y="502.0" text-anchor="middle" font-family="DejaVu Sans Condensed" font-weight="bold" font-size="16.0" fill="#d9d2bf" fill-opacity=".80" letter-spacing=".6">WHY CRY?</text>
+<circle cx="53.0" cy="64.0" r="4.2" fill="url(#screw)" stroke="#040606" stroke-width=".6"/>
+<path d="M 50.6 63.4 L 55.4 64.6 M 52.4 66.4 L 53.6 61.6" stroke="#0a0d0e" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="177.0" cy="64.0" r="4.2" fill="url(#screw)" stroke="#040606" stroke-width=".6"/>
+<path d="M 174.6 63.4 L 179.4 64.6 M 176.4 66.4 L 177.6 61.6" stroke="#0a0d0e" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="35.0" cy="562.0" r="4.2" fill="url(#screw)" stroke="#040606" stroke-width=".6"/>
+<path d="M 32.6 561.4 L 37.4 562.6 M 34.4 564.4 L 35.6 559.6" stroke="#0a0d0e" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="195.0" cy="562.0" r="4.2" fill="url(#screw)" stroke="#040606" stroke-width=".6"/>
+<path d="M 192.6 561.4 L 197.4 562.6 M 194.4 564.4 L 195.6 559.6" stroke="#0a0d0e" stroke-width="1.1" stroke-linecap="round"/>
+<text x="115.0" y="624.0" text-anchor="middle" font-family="DejaVu Sans Condensed" font-weight="bold" font-size="12" fill="#e6e0d0">HEEL</text>
+<text x="115.0" y="640.0" text-anchor="middle" font-family="DejaVu Sans" font-size="9" fill="#d9782f">u = 0   pressed heel is the wide end</text>
+</g>
+<g transform="translate(275.00,0)">
+<path d="M 30.18 67.98 Q 31.00 46.00 53.00 46.00 L 177.00 46.00 Q 199.00 46.00 199.82 67.98 L 218.18 558.02 Q 219.00 580.00 197.00 580.00 L 33.00 580.00 Q 11.00 580.00 11.82 558.02 Z" fill="url(#shell)" stroke="#05090a" stroke-width="1.4"/>
+<path d="M 31.52 67.99 Q 32.26 48.00 52.26 48.00 L 177.74 48.00 Q 197.74 48.00 198.48 67.99 L 216.70 562.01 Q 217.44 582.00 197.44 582.00 L 32.56 582.00 Q 12.56 582.00 13.30 562.01 Z" fill="none" stroke="#8fa9a7" stroke-opacity=".35" stroke-width="1"/>
+<path d="M 36.39 93.99 Q 37.00 76.00 55.00 76.00 L 175.00 76.00 Q 193.00 76.00 193.61 93.99 L 208.39 530.01 Q 209.00 548.00 191.00 548.00 L 39.00 548.00 Q 21.00 548.00 21.61 530.01 Z" fill="#05090a" stroke="#020404" stroke-width="1.2"/>
+<path d="M 47.57 101.99 Q 48.00 90.00 60.00 90.00 L 170.00 90.00 Q 182.00 90.00 182.43 101.99 L 197.57 522.01 Q 198.00 534.00 186.00 534.00 L 44.00 534.00 Q 32.00 534.00 32.43 522.01 Z" fill="url(#rim)" stroke="#020404" stroke-width="1"/>
+<path d="M 54.63 105.99 Q 55.00 96.00 65.00 96.00 L 165.00 96.00 Q 175.00 96.00 175.37 105.99 L 190.63 518.01 Q 191.00 528.00 181.00 528.00 L 49.00 528.00 Q 39.00 528.00 39.37 518.01 Z" fill="url(#pad)" stroke="#1d2427" stroke-opacity=".55" stroke-width=".8"/>
+<clipPath id="clip275"><path d="M 54.63 105.99 Q 55.00 96.00 65.00 96.00 L 165.00 96.00 Q 175.00 96.00 175.37 105.99 L 190.63 518.01 Q 191.00 528.00 181.00 528.00 L 49.00 528.00 Q 39.00 528.00 39.37 518.01 Z"/></clipPath>
+<g clip-path="url(#clip275)">
+<rect x="29.0" y="88.0" width="172.0" height="448.0" fill="url(#tilt1)"/>
+<line x1="55.00" y1="94.0" x2="39.00" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="56.40" y1="94.0" x2="40.40" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="61.67" y1="94.0" x2="47.44" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="63.07" y1="94.0" x2="48.84" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="68.33" y1="94.0" x2="55.89" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="69.73" y1="94.0" x2="57.29" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="75.00" y1="94.0" x2="64.33" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="76.40" y1="94.0" x2="65.73" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="81.67" y1="94.0" x2="72.78" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="83.07" y1="94.0" x2="74.18" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="88.33" y1="94.0" x2="81.22" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="89.73" y1="94.0" x2="82.62" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="95.00" y1="94.0" x2="89.67" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="96.40" y1="94.0" x2="91.07" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="101.67" y1="94.0" x2="98.11" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="103.07" y1="94.0" x2="99.51" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="108.33" y1="94.0" x2="106.56" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="109.73" y1="94.0" x2="107.96" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="115.00" y1="94.0" x2="115.00" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="116.40" y1="94.0" x2="116.40" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="121.67" y1="94.0" x2="123.44" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="123.07" y1="94.0" x2="124.84" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="128.33" y1="94.0" x2="131.89" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="129.73" y1="94.0" x2="133.29" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="135.00" y1="94.0" x2="140.33" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="136.40" y1="94.0" x2="141.73" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="141.67" y1="94.0" x2="148.78" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="143.07" y1="94.0" x2="150.18" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="148.33" y1="94.0" x2="157.22" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="149.73" y1="94.0" x2="158.62" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="155.00" y1="94.0" x2="165.67" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="156.40" y1="94.0" x2="167.07" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="161.67" y1="94.0" x2="174.11" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="163.07" y1="94.0" x2="175.51" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="168.33" y1="94.0" x2="182.56" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="169.73" y1="94.0" x2="183.96" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="175.00" y1="94.0" x2="191.00" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="176.40" y1="94.0" x2="192.40" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+</g>
+<text x="115.0" y="502.0" text-anchor="middle" font-family="DejaVu Sans Condensed" font-weight="bold" font-size="15.0" fill="#d9d2bf" fill-opacity=".80" letter-spacing=".6">WHY CRY?</text>
+<circle cx="53.0" cy="64.0" r="4.2" fill="url(#screw)" stroke="#040606" stroke-width=".6"/>
+<path d="M 50.6 63.4 L 55.4 64.6 M 52.4 66.4 L 53.6 61.6" stroke="#0a0d0e" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="177.0" cy="64.0" r="4.2" fill="url(#screw)" stroke="#040606" stroke-width=".6"/>
+<path d="M 174.6 63.4 L 179.4 64.6 M 176.4 66.4 L 177.6 61.6" stroke="#0a0d0e" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="35.0" cy="562.0" r="4.2" fill="url(#screw)" stroke="#040606" stroke-width=".6"/>
+<path d="M 32.6 561.4 L 37.4 562.6 M 34.4 564.4 L 35.6 559.6" stroke="#0a0d0e" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="195.0" cy="562.0" r="4.2" fill="url(#screw)" stroke="#040606" stroke-width=".6"/>
+<path d="M 192.6 561.4 L 197.4 562.6 M 194.4 564.4 L 195.6 559.6" stroke="#0a0d0e" stroke-width="1.1" stroke-linecap="round"/>
+<text x="115.0" y="624.0" text-anchor="middle" font-family="DejaVu Sans Condensed" font-weight="bold" font-size="12" fill="#e6e0d0">MID</text>
+<text x="115.0" y="640.0" text-anchor="middle" font-family="DejaVu Sans" font-size="9" fill="#d9782f">u = 0.5   flat treadle</text>
+</g>
+<g transform="translate(535.00,0)">
+<path d="M 30.18 67.98 Q 31.00 46.00 53.00 46.00 L 177.00 46.00 Q 199.00 46.00 199.82 67.98 L 218.18 558.02 Q 219.00 580.00 197.00 580.00 L 33.00 580.00 Q 11.00 580.00 11.82 558.02 Z" fill="url(#shell)" stroke="#05090a" stroke-width="1.4"/>
+<path d="M 31.52 67.99 Q 32.26 48.00 52.26 48.00 L 177.74 48.00 Q 197.74 48.00 198.48 67.99 L 216.70 562.01 Q 217.44 582.00 197.44 582.00 L 32.56 582.00 Q 12.56 582.00 13.30 562.01 Z" fill="none" stroke="#8fa9a7" stroke-opacity=".35" stroke-width="1"/>
+<path d="M 36.39 93.99 Q 37.00 76.00 55.00 76.00 L 175.00 76.00 Q 193.00 76.00 193.61 93.99 L 208.39 530.01 Q 209.00 548.00 191.00 548.00 L 39.00 548.00 Q 21.00 548.00 21.61 530.01 Z" fill="#05090a" stroke="#020404" stroke-width="1.2"/>
+<path d="M 39.95 102.00 Q 40.00 90.00 52.00 90.00 L 178.00 90.00 Q 190.00 90.00 190.05 102.00 L 191.95 522.00 Q 192.00 534.00 180.00 534.00 L 50.00 534.00 Q 38.00 534.00 38.05 522.00 Z" fill="url(#rim)" stroke="#020404" stroke-width="1"/>
+<path d="M 46.95 106.00 Q 47.00 96.00 57.00 96.00 L 173.00 96.00 Q 183.00 96.00 183.05 106.00 L 184.95 518.00 Q 185.00 528.00 175.00 528.00 L 55.00 528.00 Q 45.00 528.00 45.05 518.00 Z" fill="url(#pad)" stroke="#1d2427" stroke-opacity=".55" stroke-width=".8"/>
+<clipPath id="clip535"><path d="M 46.95 106.00 Q 47.00 96.00 57.00 96.00 L 173.00 96.00 Q 183.00 96.00 183.05 106.00 L 184.95 518.00 Q 185.00 528.00 175.00 528.00 L 55.00 528.00 Q 45.00 528.00 45.05 518.00 Z"/></clipPath>
+<g clip-path="url(#clip535)">
+<rect x="35.0" y="88.0" width="160.0" height="448.0" fill="url(#tilt1)"/>
+<line x1="47.00" y1="94.0" x2="45.00" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="48.40" y1="94.0" x2="46.40" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="54.56" y1="94.0" x2="52.78" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="55.96" y1="94.0" x2="54.18" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="62.11" y1="94.0" x2="60.56" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="63.51" y1="94.0" x2="61.96" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="69.67" y1="94.0" x2="68.33" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="71.07" y1="94.0" x2="69.73" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="77.22" y1="94.0" x2="76.11" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="78.62" y1="94.0" x2="77.51" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="84.78" y1="94.0" x2="83.89" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="86.18" y1="94.0" x2="85.29" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="92.33" y1="94.0" x2="91.67" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="93.73" y1="94.0" x2="93.07" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="99.89" y1="94.0" x2="99.44" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="101.29" y1="94.0" x2="100.84" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="107.44" y1="94.0" x2="107.22" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="108.84" y1="94.0" x2="108.62" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="115.00" y1="94.0" x2="115.00" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="116.40" y1="94.0" x2="116.40" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="122.56" y1="94.0" x2="122.78" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="123.96" y1="94.0" x2="124.18" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="130.11" y1="94.0" x2="130.56" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="131.51" y1="94.0" x2="131.96" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="137.67" y1="94.0" x2="138.33" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="139.07" y1="94.0" x2="139.73" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="145.22" y1="94.0" x2="146.11" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="146.62" y1="94.0" x2="147.51" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="152.78" y1="94.0" x2="153.89" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="154.18" y1="94.0" x2="155.29" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="160.33" y1="94.0" x2="161.67" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="161.73" y1="94.0" x2="163.07" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="167.89" y1="94.0" x2="169.44" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="169.29" y1="94.0" x2="170.84" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="175.44" y1="94.0" x2="177.22" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="176.84" y1="94.0" x2="178.62" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+<line x1="183.00" y1="94.0" x2="185.00" y2="530.0" stroke="#040607" stroke-width="2.0"/>
+<line x1="184.40" y1="94.0" x2="186.40" y2="530.0" stroke="#2a3134" stroke-opacity=".55" stroke-width=".7"/>
+</g>
+<text x="115.0" y="502.0" text-anchor="middle" font-family="DejaVu Sans Condensed" font-weight="bold" font-size="14.0" fill="#d9d2bf" fill-opacity=".80" letter-spacing=".6">WHY CRY?</text>
+<circle cx="53.0" cy="64.0" r="4.2" fill="url(#screw)" stroke="#040606" stroke-width=".6"/>
+<path d="M 50.6 63.4 L 55.4 64.6 M 52.4 66.4 L 53.6 61.6" stroke="#0a0d0e" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="177.0" cy="64.0" r="4.2" fill="url(#screw)" stroke="#040606" stroke-width=".6"/>
+<path d="M 174.6 63.4 L 179.4 64.6 M 176.4 66.4 L 177.6 61.6" stroke="#0a0d0e" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="35.0" cy="562.0" r="4.2" fill="url(#screw)" stroke="#040606" stroke-width=".6"/>
+<path d="M 32.6 561.4 L 37.4 562.6 M 34.4 564.4 L 35.6 559.6" stroke="#0a0d0e" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="195.0" cy="562.0" r="4.2" fill="url(#screw)" stroke="#040606" stroke-width=".6"/>
+<path d="M 192.6 561.4 L 197.4 562.6 M 194.4 564.4 L 195.6 559.6" stroke="#0a0d0e" stroke-width="1.1" stroke-linecap="round"/>
+<text x="115.0" y="624.0" text-anchor="middle" font-family="DejaVu Sans Condensed" font-weight="bold" font-size="12" fill="#e6e0d0">TOE</text>
+<text x="115.0" y="640.0" text-anchor="middle" font-family="DejaVu Sans" font-size="9" fill="#d9782f">u = 1   pressed toe is the wide end</text>
+</g>
+</svg>

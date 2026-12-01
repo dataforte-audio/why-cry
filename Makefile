@@ -52,7 +52,7 @@ DSP2CC  ?= /home/tst/Fun/guitarix/trunk/tools/dsp2cc
 
 TTL_GEN := dpf/utils/lv2_ttl_generator
 
-.PHONY: screenshot all plugin ttl dsp tf brand presets modgui install install-all test test-clap test-ui test-modgui test-all cpu clean distclean
+.PHONY: screenshot all plugin ttl dsp tf brand presets modgui install install-all test test-clap test-ui test-modgui test-modgui-js test-all cpu clean distclean
 
 all: ttl
 
@@ -137,19 +137,19 @@ test-ui: ttl
 	$(CC) -O2 -o build/ui_test tests/ui_test.c -ldl -lm -lX11 -lXtst
 	xvfb-run -a -s "-screen 0 1400x1400x24" build/ui_test \
 	  $(CURDIR)/$(BUNDLE)/$(PLUG)_ui.so http://dataforte.net/plugins/$(PLUG) \
-	  $(CURDIR)/$(BUNDLE)/ 320x640 portmap:lv2_enabled=14 \
-	  size:320x640 shot:$(UI_SHOTS)/default.png \
+	  $(CURDIR)/$(BUNDLE)/ 320x825 portmap:lv2_enabled=14 \
+	  size:320x825 shot:$(UI_SHOTS)/default.png \
 	  set:3=5 set:4=0 set:5=5 set:6=2 set:7=5 set:8=10 set:9=11 set:10=64 \
 	  set:11=0 set:12=400 set:13=0.5 set:14=0 shot:$(UI_SHOTS)/host-values.png \
-	  drag:160,110,-80 expect:3\>7 \
-	  wheel:75,425,5 expect:5\>5 \
-	  drag:75,425,-60 expect:5\>7 dclick:75,425 expect:5=10 \
-	  click:75,330 expect:4=1 \
-	  click:245,330 expect:6=3 \
-	  click:160,611 expect:14=1 \
-	  resize:640x1280 size:640x1280 shot:$(UI_SHOTS)/640x1280.png \
+	  drag:160,226,-80 expect:3\>7 \
+	  wheel:75,641,5 expect:5\>5 \
+	  drag:75,641,-60 expect:5\>7 dclick:75,641 expect:5=10 \
+	  click:75,550 expect:4=1 \
+	  click:245,550 expect:6=3 \
+	  click:160,801 expect:14=1 \
+	  resize:640x1650 size:640x1650 shot:$(UI_SHOTS)/640x1650.png \
 	  resize:500x300 shot:$(UI_SHOTS)/500x300-letterbox.png \
-	  click:160,611 expect:14=0
+	  click:160,801 expect:14=0
 
 # CLAP: load through the factory, activate, process, list parameters
 test-clap: ttl
@@ -157,11 +157,16 @@ test-clap: ttl
 	$(CC) -O2 -std=c11 -Idpf/distrho/src -o build/clap_check tests/clap_check.c -ldl -lm
 	build/clap_check bin/$(PLUG).clap net.dataforte.$(PLUG) 12
 
-test-all: test test-clap test-ui test-modgui
+test-all: test test-clap test-ui test-modgui test-modgui-js
 
 cpu: ttl
 	$(CC) -O2 -o build/wc_cpu tests/wc_cpu.c -ldl -lm
 	build/wc_cpu $(CURDIR)/$(BUNDLE)/$(PLUG)_dsp.so
+
+# Functional check of the modgui:javascript treadle driver (headless Chrome).
+test-modgui-js:
+	mkdir -p build
+	python3 tests/modgui_js_check.py modgui build
 
 # Renders the modgui in headless Chrome at the default values and checks
 # every control against the cairo artwork (needs google-chrome + PIL).

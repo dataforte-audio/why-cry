@@ -6,6 +6,7 @@
         modgui:resourcesDirectory <modgui> ;
         modgui:iconTemplate <modgui/icon.html> ;
         modgui:stylesheet <modgui/stylesheet.css> ;
+        modgui:javascript <modgui/whycry.js> ;
         modgui:screenshot <modgui/screenshot.png> ;
         modgui:thumbnail <modgui/thumbnail.png> ;
         modgui:brand "Dataforte" ;

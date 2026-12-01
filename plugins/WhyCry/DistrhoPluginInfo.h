@@ -33,7 +33,7 @@
 #define DISTRHO_UI_USE_CAIRO       1
 #define DISTRHO_UI_USER_RESIZABLE  1
 #define DISTRHO_UI_DEFAULT_WIDTH   320
-#define DISTRHO_UI_DEFAULT_HEIGHT  640
+#define DISTRHO_UI_DEFAULT_HEIGHT  825
 
 // Parameter order matches presets/whycry.json.  WAH/MODEL/Q/RANGE are
 // wrapper-side (they select/evaluate the circuit model); LEVEL and MIX are
