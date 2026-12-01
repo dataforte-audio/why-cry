@@ -120,11 +120,15 @@ static bool write_modgui_text(const std::string& dir)
     css += ".wc-pedal { position: relative; width: " + px(W) + "; height: " + px(H) +
            "; background-image: url(/resources/pedal.png{{{ns}}}); background-size: " +
            px(W) + " " + px(H) + "; background-repeat: no-repeat; }\n";
+    // z-index: mod-ui lays an invisible .mod-drag-handle over the whole pedal
+    // with z-index 20 (html/css/pedals.css), so a control without a z-index
+    // never receives clicks or wheel events - only the footswitch, which mod-ui
+    // gives z-index 20 and a later place in the DOM. 30 puts ours above it.
     css += ".wc-pedal .wc-wah, .wc-pedal .wc-model, .wc-pedal .wc-range,"
            " .wc-pedal .wc-q, .wc-pedal .wc-level, .wc-pedal .wc-mix,"
            " .wc-pedal .wc-cc, .wc-pedal .wc-sw, .wc-pedal .wc-mode,"
            " .wc-pedal .wc-rel, .wc-pedal .wc-heel,"
-           " .wc-pedal .wc-led, .wc-pedal .wc-bypass { position: absolute; cursor: pointer; }\n";
+           " .wc-pedal .wc-led, .wc-pedal .wc-bypass { position: absolute; cursor: pointer; z-index: 30; }\n";
 
     // treadle: the whole travel area; the strip frame is 160 x 25
     css += ".wc-pedal .wc-wah { " + place(TREAD_X, TREAD_Y, TREAD_W, TREAD_H) +
@@ -152,9 +156,13 @@ static bool write_modgui_text(const std::string& dir)
     css += ".wc-pedal .wc-mode { " + place(160.0, 557.5, SMALL_BOX, SMALL_BOX) +
            " " + film("sel4.png", 4, SMALL_BOX, SMALL_BOX) + " }\n";
 
-    css += ".wc-pedal .wc-led { " + place(160.0, 263.75, LED_BOX, LED_BOX) +
-           " " + film("led.png", 2, LED_BOX, LED_BOX) + " }\n";
-    css += ".wc-pedal .wc-led.on { background-position: -" + px(LED_BOX) + " 0px; }\n";
+    css += ".mod-pedal.wc-pedal .wc-led { " + place(160.0, 263.75, LED_BOX, LED_BOX) +
+           " " + film("led.png", 2, LED_BOX, LED_BOX) + " background-position: 0px 0px; }\n";
+    // the bypass light: mod-ui styles every .mod-light.on/.off with its own
+    // 32x32 red-light images (.mod-pedal .mod-light.on/.off in pedals.css),
+    // which would replace our 2-frame strip and stretch/crop it. Out-specify it.
+    css += ".mod-pedal.wc-pedal .wc-led.off { background-position: 0px 0px; }\n";
+    css += ".mod-pedal.wc-pedal .wc-led.on { background-position: -" + px(LED_BOX) + " 0px; }\n";
     css += ".wc-pedal .wc-bypass { " + place(160.0, 611.25, BYPASS_W, BYPASS_H) +
            " " + film("bypass.png", 2, BYPASS_W, BYPASS_H) + " }\n";
     css += ".wc-pedal .mod-pedal-input, .wc-pedal .mod-pedal-output { top: " + px(60.0) + "; }\n";
