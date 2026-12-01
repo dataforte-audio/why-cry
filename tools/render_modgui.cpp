@@ -130,8 +130,10 @@ static bool write_modgui_text(const std::string& dir)
     css += ".wc-pedal .wc-wah { " + place(TREAD_X, TREAD_Y, TREAD_W, TREAD_H) +
            " " + film("treadle.png", TREADLE_FRAMES, TREAD_W, TREAD_H) + " }\n";
 
-    css += ".wc-pedal .wc-model { " + place(75.0, 330.0, SEL_BOX, SEL_BOX) +
-           " " + film("sel6.png", 6, SEL_BOX, SEL_BOX) + " }\n";
+    // the MODEL selector's strip includes the current model name, so the
+    // modgui shows the same label as the cairo UI
+    css += ".wc-pedal .wc-model { " + place(75.0, 335.0, 110.0, 100.0) +
+           " " + film("model.png", 6, 110.0, 100.0) + " }\n";
     css += ".wc-pedal .wc-range { " + place(245.0, 330.0, SEL_BOX, SEL_BOX) +
            " " + film("sel6.png", 6, SEL_BOX, SEL_BOX) + " }\n";
     css += ".wc-pedal .wc-q { " + place(75.0, 425.0, BIG_BOX, BIG_BOX) +
@@ -254,6 +256,12 @@ int main(int argc, char** argv)
     });
     ok &= strip(dir + "/sel6.png", 6, SEL_BOX, SEL_BOX, sc, [](cairo_t* cr, int i) {
         knob(cr, 0, 0, SEL_R, i / 5.0, true);
+    });
+    ok &= strip(dir + "/model.png", 6, 110.0, 100.0, sc, [](cairo_t* cr, int i) {
+        knob(cr, 0, -5.0, SEL_R, i / 5.0, true);
+        text(cr, "MODEL", 0, 33.0, 8, kSoft, kCenter, true, "DejaVu Sans", 62.0, 0.0);
+        text(cr, kModelNames[i], 0, 48.0, 9, kOrange, kCenter, true,
+             "DejaVu Sans", 100.0, 0.0);
     });
     ok &= strip(dir + "/sel4.png", 4, SMALL_BOX, SMALL_BOX, sc, [](cairo_t* cr, int i) {
         knob(cr, 0, 0, SMALL_R, i / 3.0, true);

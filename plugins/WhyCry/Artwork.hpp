@@ -89,6 +89,12 @@ constexpr Control kControls[] = {
 };
 constexpr int kNumControls = sizeof(kControls) / sizeof(kControls[0]);
 
+// MODEL labels (must match DistrhoPluginInfo.h's enum order)
+constexpr const char* kModelNames[] = {
+    "Classic", "Original", "Buffered", "Brit", "Modern", "Bass"
+};
+constexpr int kNumModels = sizeof(kModelNames) / sizeof(kModelNames[0]);
+
 struct State {
     float value[P_COUNT] = {
         5.0f,   // WAH
@@ -467,7 +473,6 @@ inline void draw(cairo_t* cr, const State& s, unsigned layers = kLayerAll)
         // front panel controls
         knob_ticks(cr, 75.0, 330.0, SEL_R, 6);
         knob_ticks(cr, 245.0, 330.0, SEL_R, 6);
-        text(cr, "MODEL", 75.0, 370.0, 9, kCream, kCenter, true, "DejaVu Sans", 62.0, 0.0);
         text(cr, "RANGE", 245.0, 370.0, 9, kCream, kCenter, true, "DejaVu Sans", 62.0, 0.0);
 
         knob_ticks(cr, 75.0, 425.0, BIG_R, 11);
@@ -542,6 +547,11 @@ inline void draw(cairo_t* cr, const State& s, unsigned layers = kLayerAll)
 
     if (layers & kLayerSelectors) {
         knob(cr, 75.0, 330.0, SEL_R, norm(s, P_MODEL), true);
+        text(cr, "MODEL", 75.0, 368.0, 8, kSoft, kCenter, true, "DejaVu Sans", 62.0, 0.0);
+        int mi = static_cast<int>(std::lround(s.value[P_MODEL]));
+        mi = mi < 0 ? 0 : (mi >= kNumModels ? kNumModels - 1 : mi);
+        text(cr, kModelNames[mi], 75.0, 383.0, 9, kOrange, kCenter, true,
+             "DejaVu Sans", 100.0, 0.0);
         knob(cr, 245.0, 330.0, SEL_R, norm(s, P_RANGE), true);
         knob(cr, 160.0, 557.5, SMALL_R, norm(s, P_MODE), true);
     }

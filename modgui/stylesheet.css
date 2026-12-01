@@ -2,7 +2,7 @@
 .wc-pedal { position: relative; width: 256px; height: 512px; background-image: url(/resources/pedal.png{{{ns}}}); background-size: 256px 512px; background-repeat: no-repeat; }
 .wc-pedal .wc-wah, .wc-pedal .wc-model, .wc-pedal .wc-range, .wc-pedal .wc-q, .wc-pedal .wc-level, .wc-pedal .wc-mix, .wc-pedal .wc-cc, .wc-pedal .wc-sw, .wc-pedal .wc-mode, .wc-pedal .wc-rel, .wc-pedal .wc-heel, .wc-pedal .wc-led, .wc-pedal .wc-bypass { position: absolute; cursor: pointer; }
 .wc-pedal .wc-wah { left: 64px; top: 78px; width: 128px; height: 20px; background-image: url(/resources/treadle.png{{{ns}}}); background-repeat: no-repeat; background-size: 3968px 20px; }
-.wc-pedal .wc-model { left: 25px; top: 229px; width: 70px; height: 70px; background-image: url(/resources/sel6.png{{{ns}}}); background-repeat: no-repeat; background-size: 420px 70px; }
+.wc-pedal .wc-model { left: 16px; top: 228px; width: 88px; height: 80px; background-image: url(/resources/model.png{{{ns}}}); background-repeat: no-repeat; background-size: 528px 80px; }
 .wc-pedal .wc-range { left: 161px; top: 229px; width: 70px; height: 70px; background-image: url(/resources/sel6.png{{{ns}}}); background-repeat: no-repeat; background-size: 420px 70px; }
 .wc-pedal .wc-q { left: 35px; top: 315px; width: 50px; height: 50px; background-image: url(/resources/knob.png{{{ns}}}); background-repeat: no-repeat; background-size: 3050px 50px; }
 .wc-pedal .wc-level { left: 103px; top: 315px; width: 50px; height: 50px; background-image: url(/resources/knob.png{{{ns}}}); background-repeat: no-repeat; background-size: 3050px 50px; }
