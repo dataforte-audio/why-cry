@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Classic sweep - auto-engage on CC 11",
+    "values": {},
+    "source": "plugin default: the Vox V847/Thomas Organ circuit at mid treadle, heel-down auto bypass after 400 ms"
+  },
+  {
+    "name": "1967 original - 660 mH, sharp peak",
+    "values": {
+      "model": 1
+    },
+    "source": "house setting of the Clyde McCoy component set (660 mH, 100 k damping)"
+  },
+  {
+    "name": "Buffered funk - mid sweep",
+    "values": {
+      "wah": 4.5,
+      "model": 2
+    },
+    "source": "house setting of the buffered Dunlop GCB-95 circuit"
+  },
+  {
+    "name": "Brit vowel - deep and throaty",
+    "values": {
+      "model": 3
+    },
+    "source": "house setting of the Colorsound component set (lower, peakier sweep)"
+  },
+  {
+    "name": "Modern bright - Q backed off",
+    "values": {
+      "model": 4,
+      "q": 7,
+      "range": 1
+    },
+    "source": "house setting: GCB-95 with the 535Q's Q control backed off and the bright range selected"
+  },
+  {
+    "name": "Bass blend - low sweep, clean mix",
+    "values": {
+      "wah": 4,
+      "model": 5,
+      "q": 8,
+      "level": 6,
+      "mix": 7
+    },
+    "source": "house setting of the bass-tuned component set with a clean blend"
+  },
+  {
+    "name": "Cocked wah - parked toe, always on",
+    "values": {
+      "wah": 8.5,
+      "midi_mode": 3
+    },
+    "source": "house setting: ALWAYS mode with the treadle parked, for a fixed vocal filter"
+  },
+  {
+    "name": "Bright range - high sweep",
+    "values": {
+      "range": 0
+    },
+    "source": "house setting: the range switch at its highest position"
+  },
+  {
+    "name": "Deep range - low sweep",
+    "values": {
+      "model": 1,
+      "range": 5
+    },
+    "source": "house setting: the range switch at its lowest position"
+  }
+]

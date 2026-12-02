@@ -1,0 +1,47 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dataforte-audio/site-spec/v1/plugin.schema.json",
+  "schema_version": 1,
+  "id": "whycry",
+  "name": "Why Cry?",
+  "tagline": "A switchless inductor wah: the treadle is a MIDI CC",
+  "categories": [
+    "eq-filter"
+  ],
+  "tags": [
+    "wah",
+    "inductor",
+    "midi",
+    "switchless"
+  ],
+  "features": [
+    "Six traced circuits behind MODEL, from Clyde to a 535Q-style",
+    "The inductor circuit solved, not approximated: a fifth-order response",
+    "Auto-engage on treadle movement, heel-park bypass, gate and latch modes",
+    "Q and RANGE, which the pedals it models do not have"
+  ],
+  "based_on": {
+    "circuit": "Vox/Thomas inductor wah",
+    "year": 1967,
+    "maker": "Vox",
+    "note": "Six traced component sets; the originals are named in the README."
+  },
+  "status": "stable",
+  "hero": "images/hero.png",
+  "hero_alt": "Why Cry? at its default settings",
+  "gallery": [],
+  "demos": [],
+  "presets_file": "presets.json",
+  "attribution": [
+    {
+      "name": "DPF",
+      "license": "GPL-2.0-or-later",
+      "url": "https://github.com/DISTRHO/DPF"
+    },
+    {
+      "name": "Faust",
+      "license": "GPL-2.0-or-later",
+      "url": "https://faust.grame.fr"
+    }
+  ],
+  "links": {}
+}
