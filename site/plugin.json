@@ -20,9 +20,9 @@
     "Q and RANGE, which the pedals it models do not have"
   ],
   "based_on": {
-    "circuit": "Vox/Thomas inductor wah",
+    "circuit": "inductor wah",
     "year": 1967,
-    "maker": "Vox",
+    "maker": "Vox/Thomas",
     "note": "Six traced component sets; the originals are named in the README."
   },
   "status": "stable",
