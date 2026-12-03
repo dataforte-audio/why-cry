@@ -169,7 +169,8 @@ test-modgui-js:
 
 # Renders the modgui in headless Chrome at the default values and checks
 # every control against the cairo artwork (needs google-chrome + PIL).
-test-modgui: build/render_modgui
+test-modgui: build/render_modgui modgui ttl
+	python3 tests/modgui_ports_check.py $(BUNDLE)/$(PLUG)_dsp.ttl modgui/icon.html
 	build/render_modgui --preview build/modgui-ref.png 1.6 5.0 0 10.0 2.0 5.0 10.0 11 64 0 400 0.5 0 > /dev/null
 	python3 tests/modgui_check.py modgui build build/modgui-ref.png \
 	  wah=5.0:0:10 model=0:0:5 q=10:0:10 range=2:0:5 level=5:0:10 mix=10:0:10 \
