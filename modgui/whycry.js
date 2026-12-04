@@ -8,9 +8,9 @@
   var clip = svg.querySelector('.wc-pad-clip');
   var ribs = svg.querySelectorAll('.wc-rib');
   var his = svg.querySelectorAll('.wc-rib-hi');
-  var CX=160, PAD_TOP=80, PAD_BOT=482;
+  var CX=160, PAD_TOP=32, PAD_BOT=496;
   var RIM_W=8, RIM_Y=6, PAD_CORNER=10, RIM_CORNER=12;
-  var T0=72, TK=24, B0=106, BK=16;
+  var T0=88, TK=26, B0=128, BK=20;
 
   function clamp(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
   function widths(u) { u = clamp(u); return [T0 + TK*u, B0 - BK*u]; }

@@ -118,7 +118,7 @@ static std::string treadle_svg(double u)
     const std::string rd = svg_round_poly(rim, 4, RIM_CORNER);
 
     std::string s;
-    s += "<svg class=\"wc-treadle\" viewBox=\"25 40 270 475\" "
+    s += "<svg class=\"wc-treadle\" viewBox=\"15 25 290 480\" "
          "xmlns=\"http://www.w3.org/2000/svg\">\n";
     s += "  <defs>\n"
          "    <linearGradient id=\"wcRim\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n"
@@ -346,7 +346,7 @@ static bool write_modgui_text(const std::string& dir)
     css += ".wc-pedal { position: relative; width: " + px(W) + "; height: " + px(H) +
            "; background-image: url(/resources/pedal.png{{{ns}}}); background-size: " +
            px(W) + " " + px(H) + "; background-repeat: no-repeat; }\n";
-    css += ".wc-pedal .wc-treadle { position: absolute; " + place_box(25.0, 40.0, 270.0, 475.0) +
+    css += ".wc-pedal .wc-treadle { position: absolute; " + place_box(15.0, 25.0, 290.0, 480.0) +
            " z-index: 21; pointer-events: all; touch-action: none; cursor: ns-resize; }\n";
     css += ".wc-pedal .wc-model, .wc-pedal .wc-range, .wc-pedal .wc-q, .wc-pedal .wc-level,"
            " .wc-pedal .wc-mix, .wc-pedal .wc-led"

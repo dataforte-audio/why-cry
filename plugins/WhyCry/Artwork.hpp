@@ -46,16 +46,16 @@ constexpr RGB kRubber      { 0.045, 0.055, 0.058 };
 
 // ---- treadle geometry (shared with modgui/whycry.js) -----------------
 constexpr double TREAD_CX = 160.0;
-constexpr double PAD_TOP = 80.0, PAD_BOT = 482.0;
+constexpr double PAD_TOP = 32.0, PAD_BOT = 496.0;
 constexpr double RIM_W = 8.0, RIM_Y = 6.0;
 constexpr double PAD_CORNER = 10.0, RIM_CORNER = 12.0;
-constexpr double OPEN_TOP = 62.0, OPEN_BOT = 500.0;
-constexpr double OPEN_HW_TOP = 106.0, OPEN_HW_BOT = 120.0;
+constexpr double OPEN_TOP = 16.0, OPEN_BOT = 514.0;
+constexpr double OPEN_HW_TOP = 136.0, OPEN_HW_BOT = 144.0;
 
 // u = 0 heel (bottom wide), u = 1 toe (top wide)
 struct TreadleGeom { double top, bot; };
-constexpr double PAD_TOP_HW0 = 72.0, PAD_TOP_HWK = 24.0;
-constexpr double PAD_BOT_HW0 = 106.0, PAD_BOT_HWK = 16.0;
+constexpr double PAD_TOP_HW0 = 88.0, PAD_TOP_HWK = 26.0;
+constexpr double PAD_BOT_HW0 = 128.0, PAD_BOT_HWK = 20.0;
 inline TreadleGeom treadle_geom(double u)
 {
     u = u < 0.0 ? 0.0 : (u > 1.0 ? 1.0 : u);
@@ -86,7 +86,7 @@ constexpr double SMALL_R = 13.0, SMALL_BOX = 37.5;
 constexpr double BYPASS_W = 52.5, BYPASS_H = 15.0;
 
 constexpr Control kControls[] = {
-    { P_WAH,    kTreadle,  160.0,     281.0,     0,        240.0, 440.0,  0,  10, 0 },
+    { P_WAH,    kTreadle,  160.0,     264.0,     0,        288.0, 480.0,  0,  10, 0 },
     { P_MODEL,  kSelector, 75.0,      620.0,     SEL_R,    0,     0,      0,   5, 6 },
     { P_RANGE,  kSelector, 245.0,     620.0,     SEL_R,    0,     0,      0,   5, 6 },
     { P_Q,      kKnob,     75.0,      720.0,     BIG_R,    0,     0,      0,  10, 0 },
@@ -506,9 +506,9 @@ inline void draw(cairo_t* cr, const State& s, unsigned layers = kLayerAll)
         cairo_stroke(cr);
 
         // model name
-        text(cr, "WHY CRY?", 160, 540, 32, kCream, kCenter, true,
+        text(cr, "WHY CRY?", 160, 546, 32, kCream, kCenter, true,
              "DejaVu Sans Condensed", 0.0, 250.0);
-        text(cr, "SWITCHLESS WAH", 160, 558, 9, kOrange, kCenter, true,
+        text(cr, "SWITCHLESS WAH", 160, 564, 9, kOrange, kCenter, true,
              "DejaVu Sans", 0.0, 176.0);
 
         // LED between MODEL and RANGE
